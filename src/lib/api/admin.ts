@@ -126,6 +126,12 @@ export const adminApi = {
       body: { email },
     }),
 
+  setUserPassword: (userId: string, newPassword: string) =>
+    apiRequest<{ message: string }>(`admin/users/${userId}/password`, {
+      method: "PATCH",
+      body: { newPassword },
+    }),
+
   getDeletionRequests: () =>
     apiRequest<{ message: string; count: number; users: AppUser[] }>(
       "admin/users/deletion-requests",

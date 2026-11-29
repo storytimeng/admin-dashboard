@@ -89,6 +89,9 @@ export function UserDetailView({ userId }: UserDetailViewProps) {
   const [avatarUpdating, setAvatarUpdating] = useState(false);
   const [avatarPickerOpen, setAvatarPickerOpen] = useState(false);
   const avatarInputRef = useRef<HTMLInputElement | null>(null);
+  const [setPasswordOpen, setSetPasswordOpen] = useState(false);
+  const [setPasswordValue, setSetPasswordValue] = useState("");
+  const [setPasswordSaving, setSetPasswordSaving] = useState(false);
   const [editOpen, setEditOpen] = useState(false);
   const [editSaving, setEditSaving] = useState(false);
   const [editForm, setEditForm] = useState({
@@ -157,6 +160,29 @@ export function UserDetailView({ userId }: UserDetailViewProps) {
       toast.error(err instanceof Error ? err.message : "Failed to update user");
     } finally {
       setEditSaving(false);
+    }
+  };
+
+  const handleSetPassword = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!setPasswordValue || setPasswordValue.length < 8) {
+      toast.error("Password must be at least 8 characters");
+      return;
+    }
+    if (!/^(?=.*[A-Za-z])(?=.*\d)/.test(setPasswordValue)) {
+      toast.error("Password must contain at least one letter and one number");
+      return;
+    }
+    setSetPasswordSaving(true);
+    try {
+      await adminApi.setUserPassword(userId, setPasswordValue);
+      toast.success("User password updated successfully");
+      setSetPasswordOpen(false);
+      setSetPasswordValue("");
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : "Failed to set password");
+    } finally {
+      setSetPasswordSaving(false);
     }
   };
 
@@ -261,6 +287,7 @@ export function UserDetailView({ userId }: UserDetailViewProps) {
     user.email;
 
   return (
+    <>
     <div className="space-y-6">
       <Button variant="ghost" size="sm" render={<Link href="/users" />}>
         <ArrowLeft className="mr-2 size-4" />
@@ -297,6 +324,13 @@ export function UserDetailView({ userId }: UserDetailViewProps) {
             >
               <KeyRound className="mr-2 size-4" />
               Send password reset
+            </Button>
+            <Button
+              variant="outline"
+              onClick={() => { setSetPasswordValue(""); setSetPasswordOpen(true); }}
+            >
+              <KeyRound className="mr-2 size-4" />
+              Set password
             </Button>
             <Button
               variant="destructive"
@@ -1012,5 +1046,51 @@ export function UserDetailView({ userId }: UserDetailViewProps) {
         }}
       />
     </div>
+
+    {/* Set Password Dialog */}
+    <Dialog open={setPasswordOpen} onOpenChange={setSetPasswordOpen}>
+      <DialogContent>
+        <DialogHeader>
+          <DialogTitle>Set User Password</DialogTitle>
+          <DialogDescription>
+            Directly set a new password for this user. They will not receive an
+            email notification — use &ldquo;Send password reset&rdquo; if you
+            want them to set it themselves.
+          </DialogDescription>
+        </DialogHeader>
+        <form onSubmit={handleSetPassword} className="space-y-4">
+          <div className="space-y-2">
+            <Label htmlFor="set-password-input">New Password</Label>
+            <Input
+              id="set-password-input"
+              type="password"
+              autoComplete="new-password"
+              placeholder="Min 8 chars, 1 letter + 1 number"
+              value={setPasswordValue}
+              onChange={(e) => setSetPasswordValue(e.target.value)}
+              required
+              minLength={8}
+            />
+          </div>
+          <DialogFooter>
+            <Button
+              type="button"
+              variant="outline"
+              onClick={() => setSetPasswordOpen(false)}
+              disabled={setPasswordSaving}
+            >
+              Cancel
+            </Button>
+            <Button type="submit" disabled={setPasswordSaving}>
+              {setPasswordSaving ? (
+                <Loader2 className="mr-2 size-4 animate-spin" />
+              ) : null}
+              Set Password
+            </Button>
+          </DialogFooter>
+        </form>
+      </DialogContent>
+    </Dialog>
+    </>
   );
 }
