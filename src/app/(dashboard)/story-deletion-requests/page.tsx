@@ -36,10 +36,14 @@ import { adminApi } from "@/lib/api/admin";
 import type { StoryDeletionRequestItem, StoryDeletionRequestStatus } from "@/types/admin";
 import { CheckCircle, XCircle, AlertCircle, Clock } from "lucide-react";
 
-const STATUS_LABELS: Record<StoryDeletionRequestStatus, { label: string; variant: "default" | "secondary" | "destructive" | "outline" }> = {
-  pending:  { label: "Pending",  variant: "outline" },
-  approved: { label: "Approved", variant: "default" },
-  rejected: { label: "Rejected", variant: "destructive" },
+const STATUS_LABELS: Record<
+  string,
+  { label: string; variant: "default" | "secondary" | "destructive" | "outline" }
+> = {
+  pending:   { label: "Pending",   variant: "outline" },
+  approved:  { label: "Approved",  variant: "default" },
+  rejected:  { label: "Rejected",  variant: "destructive" },
+  cancelled: { label: "Cancelled", variant: "secondary" },
 };
 
 export default function StoryDeletionRequestsPage() {
@@ -108,6 +112,7 @@ export default function StoryDeletionRequestsPage() {
             <SelectItem value="pending">Pending</SelectItem>
             <SelectItem value="approved">Approved</SelectItem>
             <SelectItem value="rejected">Rejected</SelectItem>
+            <SelectItem value="cancelled">Cancelled</SelectItem>
           </SelectContent>
         </Select>
 
@@ -169,9 +174,17 @@ export default function StoryDeletionRequestsPage() {
                     {new Date(req.requestedAt).toLocaleDateString()}
                   </TableCell>
                   <TableCell>
-                    <Badge variant={STATUS_LABELS[req.status].variant}>
-                      {STATUS_LABELS[req.status].label}
-                    </Badge>
+                    {(() => {
+                      const statusMeta = STATUS_LABELS[req.status] ?? {
+                        label: req.status || "Unknown",
+                        variant: "secondary" as const,
+                      };
+                      return (
+                        <Badge variant={statusMeta.variant}>
+                          {statusMeta.label}
+                        </Badge>
+                      );
+                    })()}
                     {req.rejectionReason && (
                       <p className="mt-1 text-xs text-muted-foreground line-clamp-1">
                         {req.rejectionReason}

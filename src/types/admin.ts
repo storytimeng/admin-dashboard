@@ -1085,7 +1085,7 @@ export interface EmailDeliveryLog {
   createdAt: string;
 }
 
-export type StoryDeletionRequestStatus = "pending" | "approved" | "rejected";
+export type StoryDeletionRequestStatus = "pending" | "approved" | "rejected" | "cancelled";
 
 export interface StoryDeletionRequestItem {
   id: string;
