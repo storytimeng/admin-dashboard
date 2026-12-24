@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { toast } from "sonner";
 import { useProtectedSWR } from "@/hooks/use-protected-swr";
 import Link from "next/link";
 import { formatDistanceToNow, parseISO } from "date-fns";
@@ -9,7 +10,12 @@ import {
   Clock3,
   CloudUpload,
   ListTodo,
+  Loader2,
   Mic,
+  Pause,
+  Play,
+  RefreshCw,
+  RotateCcw,
   Search,
   XCircle,
 } from "lucide-react";
@@ -136,7 +142,7 @@ export function NarrationInventoryView() {
     setPage(1);
   }, [debouncedSearch, status, pageSize]);
 
-  const { data, error, isLoading } = useProtectedSWR(
+  const { data, error, isLoading, mutate } = useProtectedSWR(
     ["admin-audio-inventory", page, pageSize, status, debouncedSearch],
     () =>
       adminApi.getAudioInventory({
@@ -147,6 +153,36 @@ export function NarrationInventoryView() {
       }),
     { refreshInterval: 30_000 },
   );
+
+  const {
+    data: pregenStatusData,
+    mutate: mutatePregenStatus,
+  } = useProtectedSWR(
+    "admin-audio-pregen-status",
+    () => adminApi.getAudioPregenStatus(),
+    { refreshInterval: 15_000 },
+  );
+
+  const [busyAction, setBusyAction] = useState<string | null>(null);
+
+  const runPregenAction = async (
+    actionKey: string,
+    fn: () => Promise<string>,
+  ) => {
+    setBusyAction(actionKey);
+    try {
+      const msg = await fn();
+      toast.success(msg);
+      await Promise.all([mutate(), mutatePregenStatus()]);
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : "Action failed");
+    } finally {
+      setBusyAction(null);
+    }
+  };
+
+  const pregenQueue = pregenStatusData?.queue;
+  const pregenSchedule = pregenStatusData?.schedule;
 
   const inventory: AudioInventory | undefined = data?.inventory;
   const summary = inventory?.summary;
@@ -177,6 +213,129 @@ export function NarrationInventoryView() {
           </AlertDescription>
         </Alert>
       ) : null}
+
+      {/* Audio Pregen Scheduler & Queue Controls */}
+      <Card>
+        <CardContent className="flex flex-col gap-3 pt-6 lg:flex-row lg:items-center lg:justify-between">
+          <div className="space-y-1">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="text-sm font-semibold">Audio Pregen Scheduler</span>
+              <Badge
+                variant={pregenSchedule?.isRunning ? "default" : "secondary"}
+              >
+                {pregenSchedule?.isRunning ? "Running" : "Paused / Off"}
+              </Badge>
+              {pregenSchedule?.cronExpression ? (
+                <Badge variant="outline" className="font-mono text-xs">
+                  {pregenSchedule.cronExpression}
+                </Badge>
+              ) : null}
+              {pregenQueue?.isTickRunning ? (
+                <Badge variant="outline" className="gap-1">
+                  <Loader2 className="size-3 animate-spin" /> Processing tick
+                </Badge>
+              ) : null}
+            </div>
+            <p className="text-xs text-muted-foreground">
+              {pregenQueue
+                ? `Jobs: ${pregenQueue.jobs.queued ?? 0} queued · ${pregenQueue.jobs.processing ?? 0} processing · ${pregenQueue.jobs.failed ?? 0} failed · ${pregenQueue.jobs.completed ?? 0} completed`
+                : "Loading queue status…"}
+              {pregenSchedule?.nextRun
+                ? ` · Next run ${formatDistanceToNow(parseISO(pregenSchedule.nextRun), { addSuffix: true })}`
+                : ""}
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2">
+            <Button
+              size="sm"
+              variant="outline"
+              disabled={busyAction !== null}
+              onClick={() =>
+                void runPregenAction("scan", async () => {
+                  const res = await adminApi.enqueueMissingAudio({
+                    triggerNow: false,
+                  });
+                  return `Scanned ${res.scan.scannedStories} stories — enqueued ${res.scan.enqueued} missing audio unit(s).`;
+                })
+              }
+            >
+              {busyAction === "scan" ? (
+                <Loader2 className="mr-1.5 size-3.5 animate-spin" />
+              ) : (
+                <RefreshCw className="mr-1.5 size-3.5" />
+              )}
+              Scan All Missing
+            </Button>
+
+            <Button
+              size="sm"
+              variant="outline"
+              disabled={busyAction !== null}
+              onClick={() =>
+                void runPregenAction("retry", async () => {
+                  const res = await adminApi.retryFailedAudioPregen({
+                    resetAttempts: true,
+                    triggerNow: false,
+                  });
+                  return `Re-queued ${res.retry.retried} failed job(s) and recovered ${res.retry.recoveredStale} stale job(s).`;
+                })
+              }
+            >
+              {busyAction === "retry" ? (
+                <Loader2 className="mr-1.5 size-3.5 animate-spin" />
+              ) : (
+                <RotateCcw className="mr-1.5 size-3.5" />
+              )}
+              Retry Failed / Stuck
+            </Button>
+
+            <Button
+              size="sm"
+              variant="outline"
+              disabled={busyAction !== null}
+              onClick={() =>
+                void runPregenAction("tick", async () => {
+                  const res = await adminApi.triggerAudioPregenTick();
+                  return `Tick done: processed ${res.result.processed}, completed ${res.result.completed}, failed ${res.result.failed}.`;
+                })
+              }
+            >
+              {busyAction === "tick" ? (
+                <Loader2 className="mr-1.5 size-3.5 animate-spin" />
+              ) : (
+                <Play className="mr-1.5 size-3.5" />
+              )}
+              Run Tick Now
+            </Button>
+
+            <Button
+              size="sm"
+              disabled={busyAction !== null}
+              onClick={() =>
+                void runPregenAction("schedule", async () => {
+                  const nextEnabled = !pregenSchedule?.isRunning;
+                  const res = await adminApi.updateAudioPregenSchedule({
+                    isEnabled: nextEnabled,
+                  });
+                  return res.schedule.isRunning
+                    ? "Audio pregen schedule restarted."
+                    : "Audio pregen schedule paused.";
+                })
+              }
+            >
+              {busyAction === "schedule" ? (
+                <Loader2 className="mr-1.5 size-3.5 animate-spin" />
+              ) : pregenSchedule?.isRunning ? (
+                <Pause className="mr-1.5 size-3.5" />
+              ) : (
+                <Play className="mr-1.5 size-3.5" />
+              )}
+              {pregenSchedule?.isRunning ? "Pause Schedule" : "Restart Schedule"}
+            </Button>
+          </div>
+        </CardContent>
+      </Card>
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <KpiCard

@@ -798,6 +798,81 @@ export const adminApi = {
       { method: "POST", body },
     ),
 
+  getAudioPregenStatus: () =>
+    apiRequest<{
+      message: string;
+      queue: {
+        enabled: boolean;
+        ttsConfigured: boolean;
+        isTickRunning: boolean;
+        defaultVoice: string;
+        batchSize: number;
+        maxAttempts: number;
+        jobs: Record<string, number>;
+        audio: Record<string, number>;
+      };
+      schedule: {
+        jobName: string;
+        cronExpression: string;
+        isRunning: boolean;
+        nextRun: string | null;
+      };
+    }>("admin/audio/pregen/status"),
+
+  enqueueMissingAudio: (body?: { voice?: string; triggerNow?: boolean }) =>
+    apiRequest<{
+      message: string;
+      scan: {
+        scannedStories: number;
+        scannedUnits: number;
+        enqueued: number;
+        alreadyReady: number;
+        alreadyActive: number;
+      };
+    }>("admin/audio/pregen/enqueue-missing", {
+      method: "POST",
+      body: body ?? {},
+    }),
+
+  retryFailedAudioPregen: (body?: {
+    includeSkipped?: boolean;
+    resetAttempts?: boolean;
+    triggerNow?: boolean;
+  }) =>
+    apiRequest<{
+      message: string;
+      retry: { retried: number; recoveredStale: number };
+    }>("admin/audio/pregen/retry-failed", {
+      method: "POST",
+      body: body ?? { resetAttempts: true },
+    }),
+
+  triggerAudioPregenTick: () =>
+    apiRequest<{
+      message: string;
+      result: {
+        seeded: number;
+        processed: number;
+        completed: number;
+        failed: number;
+        skipped: number;
+      };
+    }>("admin/audio/pregen/trigger", { method: "POST" }),
+
+  updateAudioPregenSchedule: (body: {
+    isEnabled?: boolean;
+    cronExpression?: string;
+  }) =>
+    apiRequest<{
+      message: string;
+      schedule: {
+        jobName: string;
+        cronExpression: string;
+        isRunning: boolean;
+        nextRun: string | null;
+      };
+    }>("admin/audio/pregen/schedule", { method: "PATCH", body }),
+
   getSecurityOverview: () =>
     apiRequest<{ message: string; security: AdminSecurityOverview }>(
       "admin/security/overview",
