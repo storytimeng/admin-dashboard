@@ -8,6 +8,7 @@ import {
 } from "@/components/ui/dialog";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Badge } from "@/components/ui/badge";
+import { Megaphone } from "lucide-react";
 import {
   buildNotificationEmailPreviewHtml,
   stripHtml,
@@ -56,8 +57,8 @@ export function NotificationPreviewDialog({
             </p>
             <div className="rounded-xl border bg-card p-4 shadow-sm">
               <div className="flex items-start gap-3">
-                <div className="flex size-9 shrink-0 items-center justify-center rounded-full bg-muted text-lg">
-                  📢
+                <div className="flex size-9 shrink-0 items-center justify-center rounded-full bg-muted text-foreground">
+                  <Megaphone className="size-4" aria-hidden="true" />
                 </div>
                 <div className="min-w-0 flex-1 space-y-1">
                   <div className="flex items-center gap-2">
@@ -81,8 +82,8 @@ export function NotificationPreviewDialog({
             </p>
             <div className="rounded-xl border bg-card p-5 shadow-sm space-y-4">
               <div className="flex items-center gap-3">
-                <div className="flex size-10 items-center justify-center rounded-full bg-muted text-xl">
-                  📢
+                <div className="flex size-10 items-center justify-center rounded-full bg-muted text-foreground">
+                  <Megaphone className="size-5" aria-hidden="true" />
                 </div>
                 <h3 className="text-lg font-semibold">{previewTitle}</h3>
               </div>
