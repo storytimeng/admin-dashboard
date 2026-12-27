@@ -67,7 +67,7 @@ export default function DeletionRequestsPage() {
       {isLoading && (
         <div className="space-y-2">
           {Array.from({ length: 5 }).map((_, i) => (
-            <Skeleton key={i} className="h-12 w-full" />
+            <Skeleton key={i} className="w-full h-12" />
           ))}
         </div>
       )}
@@ -80,13 +80,13 @@ export default function DeletionRequestsPage() {
 
       {!isLoading && !error && (
         <>
-          <p className="text-sm text-muted-foreground">
+          <p className="text-muted-foreground text-sm">
             {users.length === 0
               ? "No pending deletion requests."
               : `${users.length} pending request${users.length !== 1 ? "s" : ""}`}
           </p>
           {users.length > 0 && (
-            <div className="rounded-md border overflow-x-auto">
+            <div className="border rounded-md overflow-x-auto">
               <Table>
                 <TableHeader>
                   <TableRow>
@@ -106,7 +106,7 @@ export default function DeletionRequestsPage() {
                       <TableCell>
                         {user.firstName} {user.lastName}
                         {user.penName && (
-                          <span className="block text-xs text-muted-foreground">
+                          <span className="block text-muted-foreground text-xs">
                             @{user.penName}
                           </span>
                         )}
@@ -114,16 +114,22 @@ export default function DeletionRequestsPage() {
                       <TableCell>{user.email}</TableCell>
                       <TableCell>
                         {user.deletionRequestedAt
-                          ? format(new Date(user.deletionRequestedAt), "dd MMM yyyy")
-                          : "—"}
+                          ? format(
+                              new Date(user.deletionRequestedAt),
+                              "dd MMM yyyy",
+                            )
+                          : "-"}
                       </TableCell>
                       <TableCell>
                         {user.deletionScheduledAt ? (
                           <span className="font-medium text-destructive">
-                            {format(new Date(user.deletionScheduledAt), "dd MMM yyyy")}
+                            {format(
+                              new Date(user.deletionScheduledAt),
+                              "dd MMM yyyy",
+                            )}
                           </span>
                         ) : (
-                          "—"
+                          "-"
                         )}
                       </TableCell>
                       <TableCell>
@@ -134,14 +140,18 @@ export default function DeletionRequestsPage() {
                           <Button
                             size="sm"
                             variant="destructive"
-                            onClick={() => setConfirm({ user, action: "approve" })}
+                            onClick={() =>
+                              setConfirm({ user, action: "approve" })
+                            }
                           >
                             Approve Deletion
                           </Button>
                           <Button
                             size="sm"
                             variant="outline"
-                            onClick={() => setConfirm({ user, action: "revoke" })}
+                            onClick={() =>
+                              setConfirm({ user, action: "revoke" })
+                            }
                           >
                             Revoke
                           </Button>
@@ -158,7 +168,9 @@ export default function DeletionRequestsPage() {
 
       <ConfirmDialog
         open={confirm !== null}
-        onOpenChange={(open) => { if (!open) setConfirm(null); }}
+        onOpenChange={(open) => {
+          if (!open) setConfirm(null);
+        }}
         title={
           confirm?.action === "approve"
             ? "Approve Account Deletion"

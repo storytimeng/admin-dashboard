@@ -38,13 +38,13 @@ import { appConfigApi, type AppBillingMode } from "@/lib/api/appConfig";
 import { formatDistanceToNow } from "date-fns";
 
 /**
- * /billing — admin controls for the Storytime Android app's billing mode.
+ * /billing - admin controls for the Storytime Android app's billing mode.
  *
  * Two switches that can be flipped independently:
  *
- *   - `mode`   — `reader` (no in-app pricing, Google Play Reader App)
+ *   - `mode`   - `reader` (no in-app pricing, Google Play Reader App)
  *               or `playbilling` (Google Play Billing, in-app subscribe)
- *   - `force`  — when ON, the backend mode wins over the APK's build-time
+ *   - `force`  - when ON, the backend mode wins over the APK's build-time
  *               reveal date. Use for emergency rollback or early reveal.
  *
  * The actual UI in the app is rendered by `useBillingMode()` in
@@ -129,7 +129,7 @@ export default function BillingSettingsPage() {
         }
       />
 
-      {/* Status banner — what the app is currently doing */}
+      {/* Status banner - what the app is currently doing */}
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
@@ -143,11 +143,11 @@ export default function BillingSettingsPage() {
         <CardContent>
           {isLoading ? (
             <div className="space-y-2">
-              <Skeleton className="h-6 w-48" />
-              <Skeleton className="h-4 w-72" />
+              <Skeleton className="w-48 h-6" />
+              <Skeleton className="w-72 h-4" />
             </div>
           ) : error ? (
-            <div className="flex items-center gap-2 text-sm text-destructive">
+            <div className="flex items-center gap-2 text-destructive text-sm">
               <AlertTriangle className="size-4" />
               Could not load current app config. Check your admin permissions.
             </div>
@@ -177,7 +177,7 @@ export default function BillingSettingsPage() {
                   Force override ON
                 </Badge>
               ) : null}
-              <span className="text-sm text-muted-foreground">
+              <span className="text-muted-foreground text-sm">
                 Updated{" "}
                 {formatDistanceToNow(new Date(data.updatedAt), {
                   addSuffix: true,
@@ -197,11 +197,11 @@ export default function BillingSettingsPage() {
           </CardTitle>
           <CardDescription>
             Determines which UI the Android app shows on the{" "}
-            <code className="rounded bg-muted px-1 py-0.5 text-xs">
+            <code className="bg-muted px-1 py-0.5 rounded text-xs">
               /pricing
             </code>{" "}
             and{" "}
-            <code className="rounded bg-muted px-1 py-0.5 text-xs">
+            <code className="bg-muted px-1 py-0.5 rounded text-xs">
               /premium
             </code>{" "}
             pages.
@@ -209,7 +209,7 @@ export default function BillingSettingsPage() {
         </CardHeader>
         <CardContent className="space-y-4">
           {isLoading ? (
-            <Skeleton className="h-10 w-full" />
+            <Skeleton className="w-full h-10" />
           ) : (
             <Select
               value={mode}
@@ -220,32 +220,32 @@ export default function BillingSettingsPage() {
               </SelectTrigger>
               <SelectContent>
                 <SelectItem value="reader">
-                  Reader App — hide in-app pricing
+                  Reader App - hide in-app pricing
                 </SelectItem>
                 <SelectItem value="playbilling">
-                  Play Billing — show in-app subscription
+                  Play Billing - show in-app subscription
                 </SelectItem>
               </SelectContent>
             </Select>
           )}
 
           {mode === "reader" ? (
-            <div className="flex items-start gap-3 rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm dark:border-amber-900 dark:bg-amber-950/30">
-              <ShieldAlert className="mt-0.5 size-4 shrink-0 text-amber-600 dark:text-amber-400" />
+            <div className="flex items-start gap-3 bg-amber-50 dark:bg-amber-950/30 px-4 py-3 border border-amber-200 dark:border-amber-900 rounded-lg text-sm">
+              <ShieldAlert className="mt-0.5 size-4 text-amber-600 dark:text-amber-400 shrink-0" />
               <div>
                 <p className="font-medium text-amber-900 dark:text-amber-200">
                   Reader App mode
                 </p>
                 <p className="mt-0.5 text-amber-800 dark:text-amber-300">
                   Users will see a notice telling them to subscribe on the web.
-                  Google Play policy compliant — no in-app prices, no in-app
+                  Google Play policy compliant - no in-app prices, no in-app
                   subscribe button.
                 </p>
               </div>
             </div>
           ) : (
-            <div className="flex items-start gap-3 rounded-lg border border-blue-200 bg-blue-50 px-4 py-3 text-sm dark:border-blue-900 dark:bg-blue-950/30">
-              <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-blue-600 dark:text-blue-400" />
+            <div className="flex items-start gap-3 bg-blue-50 dark:bg-blue-950/30 px-4 py-3 border border-blue-200 dark:border-blue-900 rounded-lg text-sm">
+              <CheckCircle2 className="mt-0.5 size-4 text-blue-600 dark:text-blue-400 shrink-0" />
               <div>
                 <p className="font-medium text-blue-900 dark:text-blue-200">
                   Play Billing mode
@@ -269,17 +269,17 @@ export default function BillingSettingsPage() {
             Force override
           </CardTitle>
           <CardDescription>
-            When enabled, the backend mode above always wins — overriding the
+            When enabled, the backend mode above always wins - overriding the
             APK&apos;s build-time reveal date.
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-3">
-          <div className="flex items-center justify-between gap-4">
+          <div className="flex justify-between items-center gap-4">
             <Label htmlFor="force" className="flex-1 cursor-pointer">
               <span className="block font-medium">
                 Override build-time reveal date
               </span>
-              <span className="block text-sm text-muted-foreground">
+              <span className="block text-muted-foreground text-sm">
                 Useful for emergency rollbacks or for testing in beta channels.
               </span>
             </Label>
@@ -298,10 +298,10 @@ export default function BillingSettingsPage() {
         <CardHeader>
           <CardTitle className="text-sm">How this works</CardTitle>
         </CardHeader>
-        <CardContent className="space-y-2 text-sm text-muted-foreground">
+        <CardContent className="space-y-2 text-muted-foreground text-sm">
           <p>
             1. The mobile app queries{" "}
-            <code className="rounded bg-muted px-1 py-0.5 text-xs">
+            <code className="bg-muted px-1 py-0.5 rounded text-xs">
               GET /app-config
             </code>{" "}
             on every launch and every 5 minutes.
@@ -313,7 +313,7 @@ export default function BillingSettingsPage() {
           </p>
           <p>
             3. If the request fails, the app falls back to{" "}
-            <strong>Reader App</strong> mode — the safe default that keeps the
+            <strong>Reader App</strong> mode - the safe default that keeps the
             app Play-policy compliant.
           </p>
           <p className="pt-2">

@@ -13,7 +13,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     void bootstrap().catch(() => {
-      // Superseded by a newer auth operation — that operation owns state recovery.
+      // Superseded by a newer auth operation - that operation owns state recovery.
     });
   }, [bootstrap]);
 

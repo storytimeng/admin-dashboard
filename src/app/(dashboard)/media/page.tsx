@@ -70,7 +70,7 @@ import {
 } from "@/components/ui/table";
 
 function formatBytes(bytes: number | null | undefined): string {
-  if (!bytes || bytes <= 0) return "—";
+  if (!bytes || bytes <= 0) return "-";
   if (bytes < 1024) return `${bytes} B`;
   if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
   return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
@@ -291,7 +291,9 @@ export default function MediaLibraryPage() {
       setNewFolderAutoCleanup(false);
       await mutate();
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Failed to create folder");
+      toast.error(
+        err instanceof Error ? err.message : "Failed to create folder",
+      );
     } finally {
       setCreatingFolder(false);
     }
@@ -309,7 +311,9 @@ export default function MediaLibraryPage() {
       toast.success(res.message);
       await mutate();
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Failed to update policy");
+      toast.error(
+        err instanceof Error ? err.message : "Failed to update policy",
+      );
     }
   };
 
@@ -366,19 +370,16 @@ export default function MediaLibraryPage() {
     }
   };
 
-  const handleDragStart = (
-    e: React.DragEvent,
-    item: AdminMediaItem,
-  ) => {
+  const handleDragStart = (e: React.DragEvent, item: AdminMediaItem) => {
     const idsToMove = selectedIds.includes(item.id) ? selectedIds : [item.id];
-    e.dataTransfer.setData("application/x-media-ids", JSON.stringify(idsToMove));
+    e.dataTransfer.setData(
+      "application/x-media-ids",
+      JSON.stringify(idsToMove),
+    );
     e.dataTransfer.effectAllowed = "move";
   };
 
-  const handleDropOnFolder = async (
-    e: React.DragEvent,
-    targetPath: string,
-  ) => {
+  const handleDropOnFolder = async (e: React.DragEvent, targetPath: string) => {
     e.preventDefault();
     setDragOverFolder(null);
     const raw = e.dataTransfer.getData("application/x-media-ids");
@@ -402,18 +403,11 @@ export default function MediaLibraryPage() {
         description="Manage Cloudinary folders and assets. Only folders marked Auto-Cleanup are pruned after 30 days unused; all other folders stay protected."
         actions={
           <div className="flex flex-wrap gap-2">
-            <Button
-              variant="outline"
-              onClick={() => setCreateFolderOpen(true)}
-            >
+            <Button variant="outline" onClick={() => setCreateFolderOpen(true)}>
               <FolderPlus className="mr-2 size-4" />
               New Folder
             </Button>
-            <Button
-              variant="outline"
-              onClick={handleSync}
-              disabled={syncing}
-            >
+            <Button variant="outline" onClick={handleSync} disabled={syncing}>
               {syncing ? (
                 <Loader2 className="mr-2 size-4 animate-spin" />
               ) : (
@@ -724,9 +718,7 @@ export default function MediaLibraryPage() {
               size="sm"
               variant="destructive"
               onClick={() =>
-                openDeleteFor(
-                  items.filter((i) => selectedIds.includes(i.id)),
-                )
+                openDeleteFor(items.filter((i) => selectedIds.includes(i.id)))
               }
             >
               <Trash2 className="mr-1.5 size-4" />
@@ -806,7 +798,7 @@ export default function MediaLibraryPage() {
                     <p className="text-[11px] text-muted-foreground">
                       {f.autoCleanup
                         ? "Unused files in this folder will auto-delete"
-                        : "Protected — never auto-deleted"}
+                        : "Protected - never auto-deleted"}
                     </p>
                   </div>
                   <Switch
@@ -1083,11 +1075,11 @@ export default function MediaLibraryPage() {
                         </div>
                       ) : item.isProtected ? (
                         <p className="text-[11px] text-sky-600 dark:text-sky-400">
-                          Protected folder — auto-delete disabled.
+                          Protected folder - auto-delete disabled.
                         </p>
                       ) : (
                         <p className="text-[11px] text-amber-600 dark:text-amber-400">
-                          Unused —{" "}
+                          Unused -{" "}
                           {item.scheduledDeleteAt
                             ? `auto-deletes ${format(parseISO(item.scheduledDeleteAt), "MMM d, yyyy")}`
                             : "scheduled for cleanup"}
@@ -1115,8 +1107,8 @@ export default function MediaLibraryPage() {
                             onClick={() => handleExtend([item.id])}
                             disabled={extending}
                           >
-                            <CalendarPlus className="mr-1 size-3" />
-                            +{extendDays}d
+                            <CalendarPlus className="mr-1 size-3" />+
+                            {extendDays}d
                           </Button>
                         ) : null}
                       </div>
@@ -1174,7 +1166,7 @@ export default function MediaLibraryPage() {
                 </div>
                 <div>
                   <span className="text-muted-foreground">Size:</span>{" "}
-                  {formatBytes(previewItem.bytes)} ({previewItem.format ?? "—"})
+                  {formatBytes(previewItem.bytes)} ({previewItem.format ?? "-"})
                 </div>
                 <div>
                   <span className="text-muted-foreground">Uploaded by:</span>{" "}
@@ -1263,7 +1255,9 @@ export default function MediaLibraryPage() {
             </div>
             <div className="flex justify-between items-center p-3 border rounded-lg">
               <div>
-                <p className="font-medium text-sm">Enable 30-Day Auto-Cleanup</p>
+                <p className="font-medium text-sm">
+                  Enable 30-Day Auto-Cleanup
+                </p>
                 <p className="text-muted-foreground text-xs">
                   Off = protected from automatic deletion
                 </p>

@@ -53,9 +53,9 @@ export function ChapterDetailView({ chapterId }: ChapterDetailViewProps) {
   if (isLoading) {
     return (
       <div className="space-y-6">
-        <Skeleton className="h-10 w-64" />
-        <Skeleton className="h-48 w-full" />
-        <Skeleton className="h-96 w-full" />
+        <Skeleton className="w-64 h-10" />
+        <Skeleton className="w-full h-48" />
+        <Skeleton className="w-full h-96" />
       </div>
     );
   }
@@ -88,8 +88,8 @@ export function ChapterDetailView({ chapterId }: ChapterDetailViewProps) {
         title={data.title}
         description={
           storyTitle
-            ? `Chapter ${data.chapterNumber ?? "—"} · ${storyTitle}`
-            : `Chapter ${data.chapterNumber ?? "—"}`
+            ? `Chapter ${data.chapterNumber ?? "-"} · ${storyTitle}`
+            : `Chapter ${data.chapterNumber ?? "-"}`
         }
         actions={
           <div className="flex gap-2">
@@ -112,7 +112,7 @@ export function ChapterDetailView({ chapterId }: ChapterDetailViewProps) {
         <CardHeader>
           <CardTitle className="text-base">Metadata</CardTitle>
         </CardHeader>
-        <CardContent className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <CardContent className="gap-4 grid sm:grid-cols-2 lg:grid-cols-4">
           <MetaItem
             label="Story"
             value={
@@ -124,17 +124,17 @@ export function ChapterDetailView({ chapterId }: ChapterDetailViewProps) {
                   {storyTitle || storyId}
                 </Link>
               ) : (
-                "—"
+                "-"
               )
             }
           />
-          <MetaItem label="Chapter number" value={data.chapterNumber ?? "—"} />
+          <MetaItem label="Chapter number" value={data.chapterNumber ?? "-"} />
           <MetaItem
             label="Created"
             value={
               data.createdAt
                 ? format(new Date(data.createdAt), "MMM d, yyyy HH:mm")
-                : "—"
+                : "-"
             }
           />
           <MetaItem
@@ -142,7 +142,7 @@ export function ChapterDetailView({ chapterId }: ChapterDetailViewProps) {
             value={
               data.updatedAt
                 ? format(new Date(data.updatedAt), "MMM d, yyyy HH:mm")
-                : "—"
+                : "-"
             }
           />
           <MetaItem

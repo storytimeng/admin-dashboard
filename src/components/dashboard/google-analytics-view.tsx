@@ -44,7 +44,7 @@ const RANGES = [7, 28, 90] as const;
 type RangeDays = (typeof RANGES)[number];
 
 const SETUP_STEPS = [
-  "Copy the numeric GA4 Property ID (Admin → Property settings) — not the G-XXXXXXXX ID.",
+  "Copy the numeric GA4 Property ID (Admin → Property settings) - not the G-XXXXXXXX ID.",
   "Create a Google Cloud service account and download a JSON key.",
   "Enable the Google Analytics Data API on that GCP project.",
   "In GA4 → Property access management, grant the service account Viewer.",
@@ -82,14 +82,14 @@ function KpiCard({
 }) {
   return (
     <Card>
-      <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-        <CardTitle className="text-sm font-medium">{title}</CardTitle>
-        <Icon className="h-4 w-4 text-muted-foreground" />
+      <CardHeader className="flex flex-row justify-between items-center space-y-0 pb-2">
+        <CardTitle className="font-medium text-sm">{title}</CardTitle>
+        <Icon className="w-4 h-4 text-muted-foreground" />
       </CardHeader>
       <CardContent>
-        <div className="text-2xl font-semibold tracking-tight">{value}</div>
+        <div className="font-semibold text-2xl tracking-tight">{value}</div>
         {hint ? (
-          <p className="text-xs text-muted-foreground mt-1">{hint}</p>
+          <p className="mt-1 text-muted-foreground text-xs">{hint}</p>
         ) : null}
       </CardContent>
     </Card>
@@ -99,15 +99,15 @@ function KpiCard({
 function LoadingSkeleton() {
   return (
     <div className="space-y-6">
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+      <div className="gap-4 grid sm:grid-cols-2 xl:grid-cols-3">
         {Array.from({ length: 6 }).map((_, i) => (
-          <Skeleton key={i} className="h-28 w-full rounded-xl" />
+          <Skeleton key={i} className="rounded-xl w-full h-28" />
         ))}
       </div>
-      <Skeleton className="h-72 w-full rounded-xl" />
-      <div className="grid gap-4 lg:grid-cols-2">
-        <Skeleton className="h-64 w-full rounded-xl" />
-        <Skeleton className="h-64 w-full rounded-xl" />
+      <Skeleton className="rounded-xl w-full h-72" />
+      <div className="gap-4 grid lg:grid-cols-2">
+        <Skeleton className="rounded-xl w-full h-64" />
+        <Skeleton className="rounded-xl w-full h-64" />
       </div>
     </div>
   );
@@ -128,14 +128,14 @@ function SetupState({
           {message ||
             "Connect a GA4 service account on the backend to load traffic data here."}
         </p>
-        <ol className="list-decimal pl-5 space-y-1 text-sm">
+        <ol className="space-y-1 pl-5 text-sm list-decimal">
           {steps.map((step) => (
             <li key={step}>{step}</li>
           ))}
         </ol>
         <p className="text-sm">
           Consumer site measurement ID (for reference):{" "}
-          <code className="rounded bg-muted px-1 py-0.5 text-xs">
+          <code className="bg-muted px-1 py-0.5 rounded text-xs">
             G-SQKY3GMQ0P
           </code>
         </p>
@@ -176,21 +176,21 @@ function RequestFailedState({ error }: { error: ApiError }) {
               className="inline-flex items-center gap-1.5 font-medium underline underline-offset-4"
             >
               Enable Google Analytics Data API
-              <ExternalLink className="h-3.5 w-3.5" />
+              <ExternalLink className="w-3.5 h-3.5" />
             </a>
           </p>
         ) : null}
-        <ol className="list-decimal pl-5 space-y-1 text-sm">
+        <ol className="space-y-1 pl-5 text-sm list-decimal">
           {steps.map((step) => (
             <li key={step}>{step}</li>
           ))}
         </ol>
         {error.hint ? (
-          <details className="rounded-md bg-muted/50 p-3 text-xs text-muted-foreground">
-            <summary className="cursor-pointer font-medium text-foreground">
+          <details className="bg-muted/50 p-3 rounded-md text-muted-foreground text-xs">
+            <summary className="font-medium text-foreground cursor-pointer">
               Technical details
             </summary>
-            <pre className="mt-2 whitespace-pre-wrap break-words">
+            <pre className="mt-2 break-words whitespace-pre-wrap">
               {error.hint}
             </pre>
           </details>
@@ -202,7 +202,7 @@ function RequestFailedState({ error }: { error: ApiError }) {
 
 function OverviewTables({ analytics }: { analytics: GoogleAnalyticsOverview }) {
   return (
-    <div className="grid gap-4 lg:grid-cols-2">
+    <div className="gap-4 grid lg:grid-cols-2">
       <Card>
         <CardHeader>
           <CardTitle className="text-base">Top pages</CardTitle>
@@ -226,12 +226,12 @@ function OverviewTables({ analytics }: { analytics: GoogleAnalyticsOverview }) {
                 analytics.topPages.map((row) => (
                   <TableRow key={`${row.path}-${row.title}`}>
                     <TableCell className="max-w-[280px]">
-                      <div className="truncate font-medium">{row.title}</div>
-                      <div className="truncate text-xs text-muted-foreground">
+                      <div className="font-medium truncate">{row.title}</div>
+                      <div className="text-muted-foreground text-xs truncate">
                         {row.path}
                       </div>
                     </TableCell>
-                    <TableCell className="text-right tabular-nums">
+                    <TableCell className="tabular-nums text-right">
                       {formatNumber(row.views)}
                     </TableCell>
                   </TableRow>
@@ -271,7 +271,7 @@ function OverviewTables({ analytics }: { analytics: GoogleAnalyticsOverview }) {
                         / {row.medium}
                       </span>
                     </TableCell>
-                    <TableCell className="text-right tabular-nums">
+                    <TableCell className="tabular-nums text-right">
                       {formatNumber(row.sessions)}
                     </TableCell>
                   </TableRow>
@@ -284,8 +284,8 @@ function OverviewTables({ analytics }: { analytics: GoogleAnalyticsOverview }) {
 
       <Card>
         <CardHeader>
-          <CardTitle className="text-base flex items-center gap-2">
-            <MonitorSmartphone className="h-4 w-4" />
+          <CardTitle className="flex items-center gap-2 text-base">
+            <MonitorSmartphone className="w-4 h-4" />
             Devices
           </CardTitle>
         </CardHeader>
@@ -308,7 +308,7 @@ function OverviewTables({ analytics }: { analytics: GoogleAnalyticsOverview }) {
                 analytics.devices.map((row) => (
                   <TableRow key={row.category}>
                     <TableCell className="capitalize">{row.category}</TableCell>
-                    <TableCell className="text-right tabular-nums">
+                    <TableCell className="tabular-nums text-right">
                       {formatNumber(row.activeUsers)}
                     </TableCell>
                   </TableRow>
@@ -321,8 +321,8 @@ function OverviewTables({ analytics }: { analytics: GoogleAnalyticsOverview }) {
 
       <Card>
         <CardHeader>
-          <CardTitle className="text-base flex items-center gap-2">
-            <Globe2 className="h-4 w-4" />
+          <CardTitle className="flex items-center gap-2 text-base">
+            <Globe2 className="w-4 h-4" />
             Countries
           </CardTitle>
         </CardHeader>
@@ -345,7 +345,7 @@ function OverviewTables({ analytics }: { analytics: GoogleAnalyticsOverview }) {
                 analytics.countries.map((row) => (
                   <TableRow key={row.country}>
                     <TableCell>{row.country}</TableCell>
-                    <TableCell className="text-right tabular-nums">
+                    <TableCell className="tabular-nums text-right">
                       {formatNumber(row.activeUsers)}
                     </TableCell>
                   </TableRow>
@@ -406,7 +406,7 @@ export function GoogleAnalyticsView() {
     <div className="space-y-6">
       <PageHeader
         title="Google Analytics"
-        description="GA4 traffic for storytime.ng — native overview plus a link into the full Google Analytics console."
+        description="GA4 traffic for storytime.ng - native overview plus a link into the full Google Analytics console."
         actions={
           <a
             href={consoleUrl}
@@ -415,7 +415,7 @@ export function GoogleAnalyticsView() {
             className={cn(buttonVariants({ variant: "outline", size: "sm" }))}
           >
             Open in Google Analytics
-            <ExternalLink className="ml-2 h-3.5 w-3.5" />
+            <ExternalLink className="ml-2 w-3.5 h-3.5" />
           </a>
         }
       />
@@ -434,8 +434,8 @@ export function GoogleAnalyticsView() {
           </Button>
         ))}
         {analytics?.realtime ? (
-          <Badge variant="secondary" className="ml-auto gap-1.5">
-            <Activity className="h-3.5 w-3.5" />
+          <Badge variant="secondary" className="gap-1.5 ml-auto">
+            <Activity className="w-3.5 h-3.5" />
             {formatNumber(analytics.realtime.activeUsers)} active now
           </Badge>
         ) : null}
@@ -465,7 +465,7 @@ export function GoogleAnalyticsView() {
 
       {!isLoading && analytics ? (
         <>
-          <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+          <div className="gap-4 grid sm:grid-cols-2 xl:grid-cols-3">
             <KpiCard
               title="Active users"
               value={formatNumber(analytics.summary.activeUsers)}
@@ -508,7 +508,7 @@ export function GoogleAnalyticsView() {
             </CardHeader>
             <CardContent className="h-72">
               {chartData.length === 0 ? (
-                <p className="text-sm text-muted-foreground">
+                <p className="text-muted-foreground text-sm">
                   No daily series for this range.
                 </p>
               ) : (
@@ -545,7 +545,7 @@ export function GoogleAnalyticsView() {
 
           <OverviewTables analytics={analytics} />
 
-          <p className="text-xs text-muted-foreground">
+          <p className="text-muted-foreground text-xs">
             Updated{" "}
             {formatDistanceToNow(new Date(analytics.generatedAt), {
               addSuffix: true,

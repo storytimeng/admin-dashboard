@@ -41,8 +41,9 @@ function commentDetailHref(comment: AdminComment) {
 
 export default function CommentsPage() {
   const router = useRouter();
-  const { data, isLoading, error, mutate } = useProtectedSWR("admin-comments", () =>
-    adminApi.getComments(),
+  const { data, isLoading, error, mutate } = useProtectedSWR(
+    "admin-comments",
+    () => adminApi.getComments(),
   );
 
   const [filter, setFilter] = useState<CommentFilter>("all");
@@ -119,15 +120,19 @@ export default function CommentsPage() {
         value={filter}
         onValueChange={(v) => v && setFilter(v as CommentFilter)}
       >
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex sm:flex-row flex-col sm:justify-between sm:items-center gap-3">
           <TabsList>
             <TabsTrigger value="all">All ({counts.all})</TabsTrigger>
             <TabsTrigger value="story">Story ({counts.story})</TabsTrigger>
-            <TabsTrigger value="episode">Episode ({counts.episode})</TabsTrigger>
-            <TabsTrigger value="chapter">Chapter ({counts.chapter})</TabsTrigger>
+            <TabsTrigger value="episode">
+              Episode ({counts.episode})
+            </TabsTrigger>
+            <TabsTrigger value="chapter">
+              Chapter ({counts.chapter})
+            </TabsTrigger>
           </TabsList>
           <div className="relative w-full sm:w-72">
-            <Search className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+            <Search className="top-1/2 left-3 absolute size-4 text-muted-foreground -translate-y-1/2" />
             <Input
               placeholder="Search comments, authors, stories…"
               className="pl-9"
@@ -137,14 +142,14 @@ export default function CommentsPage() {
           </div>
         </div>
 
-        <TabsContent value={filter} className="mt-4 space-y-4">
+        <TabsContent value={filter} className="space-y-4 mt-4">
           {error ? (
-            <div className="rounded-lg border border-destructive/30 bg-destructive/5 px-4 py-3 text-sm text-destructive">
+            <div className="bg-destructive/5 px-4 py-3 border border-destructive/30 rounded-lg text-destructive text-sm">
               Could not load comments. Check your connection, permissions, and
               that the backend is deployed with the latest admin API.
             </div>
           ) : null}
-          <div className="rounded-xl border overflow-x-auto">
+          <div className="border rounded-xl overflow-x-auto">
             <Table>
               <TableHeader>
                 <TableRow>
@@ -161,14 +166,14 @@ export default function CommentsPage() {
                 {isLoading ? (
                   <TableRow>
                     <TableCell colSpan={7}>
-                      <Skeleton className="h-8 w-full" />
+                      <Skeleton className="w-full h-8" />
                     </TableCell>
                   </TableRow>
                 ) : paginatedComments.length === 0 ? (
                   <TableRow>
                     <TableCell
                       colSpan={7}
-                      className="text-center py-8 text-muted-foreground"
+                      className="py-8 text-muted-foreground text-center"
                     >
                       No comments found
                     </TableCell>
@@ -189,7 +194,7 @@ export default function CommentsPage() {
                         <TableCell className="max-w-sm">
                           <Link
                             href={commentDetailHref(c)}
-                            className="line-clamp-2 hover:text-primary hover:underline"
+                            className="hover:text-primary hover:underline line-clamp-2"
                           >
                             {c.content}
                           </Link>
@@ -199,18 +204,18 @@ export default function CommentsPage() {
                             {type}
                           </Badge>
                         </TableCell>
-                        <TableCell className="max-w-xs truncate text-muted-foreground">
-                          {contextLabel || "—"}
+                        <TableCell className="max-w-xs text-muted-foreground truncate">
+                          {contextLabel || "-"}
                         </TableCell>
                         <TableCell>
-                          {c.user?.penName || c.user?.email || "—"}
+                          {c.user?.penName || c.user?.email || "-"}
                         </TableCell>
-                        <TableCell className="hidden md:table-cell text-sm text-muted-foreground whitespace-nowrap">
+                        <TableCell className="hidden md:table-cell text-muted-foreground text-sm whitespace-nowrap">
                           {c.createdAt
                             ? formatDistanceToNow(new Date(c.createdAt), {
                                 addSuffix: true,
                               })
-                            : "—"}
+                            : "-"}
                         </TableCell>
                         <TableCell>
                           <TableRowActions

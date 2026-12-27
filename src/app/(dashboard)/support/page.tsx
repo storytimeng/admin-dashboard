@@ -152,7 +152,7 @@ export default function SupportPage() {
       />
 
       <div className="space-y-4">
-        <div className="rounded-xl border overflow-x-auto">
+        <div className="border rounded-xl overflow-x-auto">
           <Table>
             <TableHeader>
               <TableRow>
@@ -167,14 +167,14 @@ export default function SupportPage() {
               {isLoading ? (
                 <TableRow>
                   <TableCell colSpan={5}>
-                    <Skeleton className="h-8 w-full" />
+                    <Skeleton className="w-full h-8" />
                   </TableCell>
                 </TableRow>
               ) : paginatedItems.length === 0 ? (
                 <TableRow>
                   <TableCell
                     colSpan={5}
-                    className="py-8 text-center text-muted-foreground"
+                    className="py-8 text-muted-foreground text-center"
                   >
                     No support records yet
                   </TableCell>
@@ -185,7 +185,7 @@ export default function SupportPage() {
                     <SerialNumberCell index={index} offset={serialOffset} />
                     <TableCell className="font-medium">{item.email}</TableCell>
                     <TableCell className="text-muted-foreground">
-                      {item.phone || "—"}
+                      {item.phone || "-"}
                     </TableCell>
                     <TableCell>
                       <Badge variant={item.isActive ? "default" : "secondary"}>
@@ -257,7 +257,7 @@ export default function SupportPage() {
                 }
               />
             </div>
-            <div className="grid gap-4 sm:grid-cols-2">
+            <div className="gap-4 grid sm:grid-cols-2">
               {(
                 [
                   ["facebook", "Facebook URL"],
@@ -281,10 +281,10 @@ export default function SupportPage() {
                 </div>
               ))}
             </div>
-            <div className="flex items-center justify-between rounded-lg border p-3">
+            <div className="flex justify-between items-center p-3 border rounded-lg">
               <div>
-                <p className="text-sm font-medium">Active</p>
-                <p className="text-xs text-muted-foreground">
+                <p className="font-medium text-sm">Active</p>
+                <p className="text-muted-foreground text-xs">
                   Only active records are shown to users
                 </p>
               </div>

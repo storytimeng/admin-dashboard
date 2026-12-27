@@ -202,42 +202,42 @@ export function DashboardAnalyticsView({
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4 2xl:grid-cols-5">
         <KpiCard
           title="Total Users"
-          value={s?.users.total ?? "—"}
+          value={s?.users.total ?? "-"}
           sub={`${s?.users.active ?? 0} active · +${s?.users.newLast7Days ?? 0} this week`}
           icon={Users}
           loading={loading}
         />
         <KpiCard
           title="Active Readers (7d)"
-          value={s?.users.activeLast7Days ?? "—"}
+          value={s?.users.activeLast7Days ?? "-"}
           sub={`${s?.users.verified ?? 0} verified · ${s?.users.suspended ?? 0} suspended`}
           icon={UserPlus}
           loading={loading}
         />
         <KpiCard
           title="Stories"
-          value={s?.stories.total ?? "—"}
+          value={s?.stories.total ?? "-"}
           sub={`${s?.stories.complete ?? 0} complete · ${s?.stories.ongoing ?? 0} ongoing · ${s?.stories.drafts ?? 0} drafts`}
           icon={BookOpen}
           loading={loading}
         />
         <KpiCard
           title="Total Reads"
-          value={s?.engagement.totalReads ?? "—"}
+          value={s?.engagement.totalReads ?? "-"}
           sub={`${s?.engagement.readsLast7Days ?? 0} this week · avg ${s?.derived.avgReadsPerStory ?? 0}/story`}
           icon={Eye}
           loading={loading}
         />
         <KpiCard
           title="Engagement"
-          value={s?.engagement.totalComments ?? "—"}
+          value={s?.engagement.totalComments ?? "-"}
           sub={`${s?.engagement.totalLikes ?? 0} likes · ${s?.engagement.chapters ?? 0} chapters · ${s?.engagement.episodes ?? 0} episodes`}
           icon={MessageSquare}
           loading={loading}
         />
         <KpiCard
           title="Premium Users"
-          value={subs?.premiumUsers ?? "—"}
+          value={subs?.premiumUsers ?? "-"}
           sub={`${subs?.premiumConversionRate ?? 0}% conversion · ${subs?.activeSubscriptions ?? 0} active subs`}
           icon={Crown}
           loading={loading}
@@ -247,7 +247,7 @@ export function DashboardAnalyticsView({
           value={
             subs?.revenueByCurrency?.length
               ? subs.revenueByCurrency.map((r) => r.formatted).join(" · ")
-              : "—"
+              : "-"
           }
           sub={
             subs?.revenueLast30Days?.length
@@ -259,14 +259,14 @@ export function DashboardAnalyticsView({
         />
         <KpiCard
           title="Payments"
-          value={subs?.successfulPayments ?? "—"}
+          value={subs?.successfulPayments ?? "-"}
           sub={`${subs?.paymentSuccessRate ?? 0}% success · ${subs?.pendingPayments ?? 0} pending · ${subs?.failedPayments ?? 0} failed`}
           icon={CreditCard}
           loading={loading}
         />
         <KpiCard
           title="Audio Listens"
-          value={audioSummary?.totalListens ?? "—"}
+          value={audioSummary?.totalListens ?? "-"}
           sub={`${audioSummary?.listensLast7Days ?? 0} this week · ${audioSummary?.uniqueListeners ?? 0} listeners · ${audioSummary?.completionRate ?? 0}% completed`}
           icon={Headphones}
           loading={loading}
@@ -276,7 +276,7 @@ export function DashboardAnalyticsView({
           value={
             audioSummary?.totalMinutes
               ? `${audioSummary.totalMinutes} min`
-              : "—"
+              : "-"
           }
           sub={`${audioSummary?.cachedNarrations ?? 0} cached narrations · ${audioSummary?.listensLast30Days ?? 0} listens (30d)`}
           icon={Headphones}

@@ -60,8 +60,8 @@ export function CommentDetailView({
   if (isLoading) {
     return (
       <div className="space-y-6">
-        <Skeleton className="h-10 w-64" />
-        <Skeleton className="h-48 w-full" />
+        <Skeleton className="w-64 h-10" />
+        <Skeleton className="w-full h-48" />
       </div>
     );
   }
@@ -118,10 +118,10 @@ export function CommentDetailView({
           <CardTitle className="text-base">Comment</CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
-          <p className="text-sm leading-relaxed whitespace-pre-wrap rounded-lg border bg-muted/30 p-4">
+          <p className="bg-muted/30 p-4 border rounded-lg text-sm leading-relaxed whitespace-pre-wrap">
             {data.content}
           </p>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="gap-4 grid sm:grid-cols-2 lg:grid-cols-3">
             <MetaItem
               label="Type"
               value={
@@ -136,7 +136,7 @@ export function CommentDetailView({
               value={
                 data.createdAt
                   ? format(new Date(data.createdAt), "MMM d, yyyy HH:mm")
-                  : "—"
+                  : "-"
               }
             />
             <MetaItem
@@ -150,7 +150,7 @@ export function CommentDetailView({
                     {data.storyTitle ?? data.story?.title ?? storyId}
                   </Link>
                 ) : (
-                  "—"
+                  "-"
                 )
               }
             />

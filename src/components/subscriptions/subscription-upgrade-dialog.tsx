@@ -38,8 +38,9 @@ export function SubscriptionUpgradeDialog({
   const [planCode, setPlanCode] = useState("");
   const [submitting, setSubmitting] = useState(false);
 
-  const { data: plansData } = useProtectedSWR(open ? "subscription-plans" : null, () =>
-    adminApi.getSubscriptionPlans(),
+  const { data: plansData } = useProtectedSWR(
+    open ? "subscription-plans" : null,
+    () => adminApi.getSubscriptionPlans(),
   );
 
   useEffect(() => {
@@ -104,14 +105,14 @@ export function SubscriptionUpgradeDialog({
         </DialogHeader>
 
         <div className="space-y-2">
-          <p className="text-sm text-muted-foreground">Current plan</p>
+          <p className="text-muted-foreground text-sm">Current plan</p>
           <p className="font-medium">
-            {subscription?.planName || subscription?.planCode || "—"}
+            {subscription?.planName || subscription?.planCode || "-"}
           </p>
         </div>
 
         <div className="space-y-2">
-          <p className="text-sm font-medium">New plan</p>
+          <p className="font-medium text-sm">New plan</p>
           <Select
             value={planCode}
             onValueChange={(value) => {
@@ -124,7 +125,7 @@ export function SubscriptionUpgradeDialog({
             <SelectContent>
               {availablePlans.map((plan) => (
                 <SelectItem key={plan.code} value={plan.code}>
-                  {plan.name} — {plan.formattedPrice}
+                  {plan.name} - {plan.formattedPrice}
                 </SelectItem>
               ))}
             </SelectContent>

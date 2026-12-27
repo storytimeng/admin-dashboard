@@ -33,23 +33,33 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { adminApi } from "@/lib/api/admin";
-import type { StoryDeletionRequestItem, StoryDeletionRequestStatus } from "@/types/admin";
+import type {
+  StoryDeletionRequestItem,
+  StoryDeletionRequestStatus,
+} from "@/types/admin";
 import { CheckCircle, XCircle, AlertCircle, Clock } from "lucide-react";
 
 const STATUS_LABELS: Record<
   string,
-  { label: string; variant: "default" | "secondary" | "destructive" | "outline" }
+  {
+    label: string;
+    variant: "default" | "secondary" | "destructive" | "outline";
+  }
 > = {
-  pending:   { label: "Pending",   variant: "outline" },
-  approved:  { label: "Approved",  variant: "default" },
-  rejected:  { label: "Rejected",  variant: "destructive" },
+  pending: { label: "Pending", variant: "outline" },
+  approved: { label: "Approved", variant: "default" },
+  rejected: { label: "Rejected", variant: "destructive" },
   cancelled: { label: "Cancelled", variant: "secondary" },
 };
 
 export default function StoryDeletionRequestsPage() {
-  const [statusFilter, setStatusFilter] = useState<StoryDeletionRequestStatus | "all">("all");
-  const [approveTarget, setApproveTarget] = useState<StoryDeletionRequestItem | null>(null);
-  const [rejectTarget, setRejectTarget] = useState<StoryDeletionRequestItem | null>(null);
+  const [statusFilter, setStatusFilter] = useState<
+    StoryDeletionRequestStatus | "all"
+  >("all");
+  const [approveTarget, setApproveTarget] =
+    useState<StoryDeletionRequestItem | null>(null);
+  const [rejectTarget, setRejectTarget] =
+    useState<StoryDeletionRequestItem | null>(null);
   const [rejectReason, setRejectReason] = useState("");
   const [isActioning, setIsActioning] = useState<string | null>(null);
 
@@ -80,7 +90,10 @@ export default function StoryDeletionRequestsPage() {
     if (!rejectTarget) return;
     setIsActioning(rejectTarget.id);
     try {
-      await adminApi.rejectStoryDeletion(rejectTarget.id, rejectReason || undefined);
+      await adminApi.rejectStoryDeletion(
+        rejectTarget.id,
+        rejectReason || undefined,
+      );
       await mutate();
       toast.success("Deletion request rejected");
       setRejectTarget(null);
@@ -102,7 +115,9 @@ export default function StoryDeletionRequestsPage() {
       <div className="flex items-center gap-3">
         <Select
           value={statusFilter}
-          onValueChange={(v) => setStatusFilter(v as StoryDeletionRequestStatus | "all")}
+          onValueChange={(v) =>
+            setStatusFilter(v as StoryDeletionRequestStatus | "all")
+          }
         >
           <SelectTrigger className="w-40">
             <SelectValue />
@@ -117,7 +132,7 @@ export default function StoryDeletionRequestsPage() {
         </Select>
 
         {data && (
-          <span className="text-sm text-muted-foreground">
+          <span className="text-muted-foreground text-sm">
             {data.count} request{data.count !== 1 ? "s" : ""}
           </span>
         )}
@@ -126,27 +141,27 @@ export default function StoryDeletionRequestsPage() {
       {isLoading && (
         <div className="space-y-2">
           {[...Array(4)].map((_, i) => (
-            <Skeleton key={i} className="h-14 rounded-lg" />
+            <Skeleton key={i} className="rounded-lg h-14" />
           ))}
         </div>
       )}
 
       {error && (
-        <div className="flex items-center gap-2 rounded-lg border border-red-200 bg-red-50 p-4 text-red-700">
-          <AlertCircle className="h-4 w-4 shrink-0" />
+        <div className="flex items-center gap-2 bg-red-50 p-4 border border-red-200 rounded-lg text-red-700">
+          <AlertCircle className="w-4 h-4 shrink-0" />
           <span>Failed to load deletion requests. Please refresh.</span>
         </div>
       )}
 
       {!isLoading && !error && requests.length === 0 && (
         <div className="flex flex-col items-center gap-2 py-16 text-muted-foreground">
-          <CheckCircle className="h-10 w-10 opacity-30" />
+          <CheckCircle className="opacity-30 w-10 h-10" />
           <p className="text-sm">No deletion requests found</p>
         </div>
       )}
 
       {requests.length > 0 && (
-        <div className="rounded-lg border overflow-x-auto">
+        <div className="border rounded-lg overflow-x-auto">
           <Table>
             <TableHeader>
               <TableRow>
@@ -161,16 +176,20 @@ export default function StoryDeletionRequestsPage() {
             <TableBody>
               {requests.map((req) => (
                 <TableRow key={req.id}>
-                  <TableCell className="font-medium max-w-[200px]">
-                    <span className="line-clamp-2">{req.story?.title ?? req.storyId}</span>
+                  <TableCell className="max-w-[200px] font-medium">
+                    <span className="line-clamp-2">
+                      {req.story?.title ?? req.storyId}
+                    </span>
                   </TableCell>
-                  <TableCell className="text-sm text-muted-foreground">
+                  <TableCell className="text-muted-foreground text-sm">
                     {req.user?.penName || req.user?.email || req.userId}
                   </TableCell>
-                  <TableCell className="text-sm text-muted-foreground max-w-[200px]">
-                    <span className="line-clamp-2">{req.reason || <em>No reason given</em>}</span>
+                  <TableCell className="max-w-[200px] text-muted-foreground text-sm">
+                    <span className="line-clamp-2">
+                      {req.reason || <em>No reason given</em>}
+                    </span>
                   </TableCell>
-                  <TableCell className="text-sm text-muted-foreground whitespace-nowrap">
+                  <TableCell className="text-muted-foreground text-sm whitespace-nowrap">
                     {new Date(req.requestedAt).toLocaleDateString()}
                   </TableCell>
                   <TableCell>
@@ -186,38 +205,43 @@ export default function StoryDeletionRequestsPage() {
                       );
                     })()}
                     {req.rejectionReason && (
-                      <p className="mt-1 text-xs text-muted-foreground line-clamp-1">
+                      <p className="mt-1 text-muted-foreground text-xs line-clamp-1">
                         {req.rejectionReason}
                       </p>
                     )}
                   </TableCell>
                   <TableCell className="text-right">
                     {req.status === "pending" && (
-                      <div className="flex items-center justify-end gap-2">
+                      <div className="flex justify-end items-center gap-2">
                         <Button
                           size="sm"
                           variant="destructive"
                           disabled={isActioning === req.id}
                           onClick={() => setApproveTarget(req)}
                         >
-                          <CheckCircle className="mr-1 h-3.5 w-3.5" />
+                          <CheckCircle className="mr-1 w-3.5 h-3.5" />
                           Approve &amp; Delete
                         </Button>
                         <Button
                           size="sm"
                           variant="outline"
                           disabled={isActioning === req.id}
-                          onClick={() => { setRejectTarget(req); setRejectReason(""); }}
+                          onClick={() => {
+                            setRejectTarget(req);
+                            setRejectReason("");
+                          }}
                         >
-                          <XCircle className="mr-1 h-3.5 w-3.5" />
+                          <XCircle className="mr-1 w-3.5 h-3.5" />
                           Reject
                         </Button>
                       </div>
                     )}
                     {req.status !== "pending" && (
-                      <span className="flex items-center justify-end gap-1 text-xs text-muted-foreground">
-                        <Clock className="h-3 w-3" />
-                        {req.reviewedAt ? new Date(req.reviewedAt).toLocaleDateString() : "—"}
+                      <span className="flex justify-end items-center gap-1 text-muted-foreground text-xs">
+                        <Clock className="w-3 h-3" />
+                        {req.reviewedAt
+                          ? new Date(req.reviewedAt).toLocaleDateString()
+                          : "-"}
                       </span>
                     )}
                   </TableCell>
@@ -247,7 +271,15 @@ export default function StoryDeletionRequestsPage() {
       />
 
       {/* Reject modal */}
-      <Dialog open={!!rejectTarget} onOpenChange={(open) => { if (!open) { setRejectTarget(null); setRejectReason(""); } }}>
+      <Dialog
+        open={!!rejectTarget}
+        onOpenChange={(open) => {
+          if (!open) {
+            setRejectTarget(null);
+            setRejectReason("");
+          }
+        }}
+      >
         <DialogContent>
           <DialogHeader>
             <DialogTitle>Reject Deletion Request</DialogTitle>

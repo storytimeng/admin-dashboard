@@ -1,6 +1,6 @@
 # Storytime Admin Dashboard
 
-Operations console for [Storytime](https://storytime.ng) — manage users, stories, subscriptions, admins, notifications, and platform content.
+Operations console for [Storytime](https://storytime.ng) - manage users, stories, subscriptions, admins, notifications, and platform content.
 
 ## Stack
 
@@ -54,9 +54,9 @@ npm run seed:super-admin
 
 ## Role-based access
 
-- **super_admin / admin** — full access
-- **marketing** — email templates only
-- Other roles (developer, designer, finance) — configured in backend; extend `canAccessModule` in `src/stores/useAdminAuthStore.ts` as needed
+- **super_admin / admin** - full access
+- **marketing** - email templates only
+- Other roles (developer, designer, finance) - configured in backend; extend `canAccessModule` in `src/stores/useAdminAuthStore.ts` as needed
 
 ## Project structure
 

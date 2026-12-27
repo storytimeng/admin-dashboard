@@ -25,7 +25,14 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { adminApi } from "@/lib/api/admin";
-import { RefreshCw, Play, Clock, BarChart2, CheckCircle2, AlertCircle } from "lucide-react";
+import {
+  RefreshCw,
+  Play,
+  Clock,
+  BarChart2,
+  CheckCircle2,
+  AlertCircle,
+} from "lucide-react";
 
 const CUSTOM_KEY = "custom";
 
@@ -48,8 +55,12 @@ export default function PopularitySettingsPage() {
   const effectiveEnabled = enabled ?? settings?.isEnabled ?? true;
 
   async function handleSave() {
-    const preset = selectedPreset && selectedPreset !== CUSTOM_KEY ? selectedPreset : undefined;
-    const cronExpression = selectedPreset === CUSTOM_KEY ? customCron.trim() : undefined;
+    const preset =
+      selectedPreset && selectedPreset !== CUSTOM_KEY
+        ? selectedPreset
+        : undefined;
+    const cronExpression =
+      selectedPreset === CUSTOM_KEY ? customCron.trim() : undefined;
 
     if (!preset && !cronExpression && enabled === undefined) {
       toast.error("Select a schedule preset or enter a custom cron expression");
@@ -81,7 +92,7 @@ export default function PopularitySettingsPage() {
       const result = await adminApi.triggerPopularityRefresh();
       await mutate();
       toast.success(
-        `Refresh complete — ${result.updated} stories updated in ${(result.durationMs / 1000).toFixed(1)}s`,
+        `Refresh complete - ${result.updated} stories updated in ${(result.durationMs / 1000).toFixed(1)}s`,
       );
     } catch {
       toast.error("Failed to trigger popularity refresh");
@@ -101,16 +112,16 @@ export default function PopularitySettingsPage() {
       />
 
       {isLoading && (
-        <div className="grid gap-4 md:grid-cols-3">
+        <div className="gap-4 grid md:grid-cols-3">
           {[...Array(3)].map((_, i) => (
-            <Skeleton key={i} className="h-28 rounded-lg" />
+            <Skeleton key={i} className="rounded-lg h-28" />
           ))}
         </div>
       )}
 
       {error && (
-        <div className="flex items-center gap-2 rounded-lg border border-red-200 bg-red-50 p-4 text-red-700">
-          <AlertCircle className="h-4 w-4 shrink-0" />
+        <div className="flex items-center gap-2 bg-red-50 p-4 border border-red-200 rounded-lg text-red-700">
+          <AlertCircle className="w-4 h-4 shrink-0" />
           <span>Failed to load popularity settings. Please refresh.</span>
         </div>
       )}
@@ -118,23 +129,27 @@ export default function PopularitySettingsPage() {
       {settings && (
         <>
           {/* Stats row */}
-          <div className="grid gap-4 md:grid-cols-3">
+          <div className="gap-4 grid md:grid-cols-3">
             <Card>
               <CardHeader className="pb-2">
                 <CardDescription className="flex items-center gap-1">
-                  <Clock className="h-3.5 w-3.5" /> Current Schedule
+                  <Clock className="w-3.5 h-3.5" /> Current Schedule
                 </CardDescription>
-                <CardTitle className="text-base">{settings.scheduleLabel}</CardTitle>
+                <CardTitle className="text-base">
+                  {settings.scheduleLabel}
+                </CardTitle>
               </CardHeader>
               <CardContent>
-                <code className="text-xs text-muted-foreground">{settings.cronExpression}</code>
+                <code className="text-muted-foreground text-xs">
+                  {settings.cronExpression}
+                </code>
               </CardContent>
             </Card>
 
             <Card>
               <CardHeader className="pb-2">
                 <CardDescription className="flex items-center gap-1">
-                  <CheckCircle2 className="h-3.5 w-3.5" /> Last Run
+                  <CheckCircle2 className="w-3.5 h-3.5" /> Last Run
                 </CardDescription>
                 <CardTitle className="text-base">
                   {settings.lastRunAt
@@ -144,7 +159,7 @@ export default function PopularitySettingsPage() {
               </CardHeader>
               <CardContent>
                 {settings.lastRunDurationMs != null && (
-                  <p className="text-xs text-muted-foreground">
+                  <p className="text-muted-foreground text-xs">
                     {(settings.lastRunDurationMs / 1000).toFixed(1)}s &bull;{" "}
                     {settings.lastRunStoriesUpdated ?? 0} stories
                   </p>
@@ -155,19 +170,22 @@ export default function PopularitySettingsPage() {
             <Card>
               <CardHeader className="pb-2">
                 <CardDescription className="flex items-center gap-1">
-                  <BarChart2 className="h-3.5 w-3.5" /> Status
+                  <BarChart2 className="w-3.5 h-3.5" /> Status
                 </CardDescription>
                 <CardTitle className="text-base">
                   {settings.isEnabled ? (
-                    <Badge variant="default" className="bg-green-600">Active</Badge>
+                    <Badge variant="default" className="bg-green-600">
+                      Active
+                    </Badge>
                   ) : (
                     <Badge variant="secondary">Disabled</Badge>
                   )}
                 </CardTitle>
               </CardHeader>
               <CardContent>
-                <p className="text-xs text-muted-foreground">
-                  Per-story scores still update instantly on likes, views & comments
+                <p className="text-muted-foreground text-xs">
+                  Per-story scores still update instantly on likes, views &
+                  comments
                 </p>
               </CardContent>
             </Card>
@@ -179,9 +197,9 @@ export default function PopularitySettingsPage() {
               <CardTitle>Schedule Configuration</CardTitle>
               <CardDescription>
                 The bulk refresh recalculates scores for all stories at once.
-                Individual stories are still scored in real-time on every
-                like, view, and comment — this schedule only controls the
-                full recalculation sweep.
+                Individual stories are still scored in real-time on every like,
+                view, and comment - this schedule only controls the full
+                recalculation sweep.
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-6">
@@ -212,7 +230,9 @@ export default function PopularitySettingsPage() {
                         {val.label}
                       </SelectItem>
                     ))}
-                    <SelectItem value={CUSTOM_KEY}>Custom cron expression</SelectItem>
+                    <SelectItem value={CUSTOM_KEY}>
+                      Custom cron expression
+                    </SelectItem>
                   </SelectContent>
                 </Select>
               </div>
@@ -228,7 +248,7 @@ export default function PopularitySettingsPage() {
                     value={customCron}
                     onChange={(e) => setCustomCron(e.target.value)}
                   />
-                  <p className="text-xs text-muted-foreground">
+                  <p className="text-muted-foreground text-xs">
                     Format: minute hour day-of-month month day-of-week
                     &nbsp;&mdash;&nbsp;
                     <a
@@ -247,7 +267,7 @@ export default function PopularitySettingsPage() {
               <div className="flex items-center gap-3 pt-2">
                 <Button onClick={handleSave} disabled={isSaving || !isDirty}>
                   {isSaving ? (
-                    <RefreshCw className="mr-2 h-4 w-4 animate-spin" />
+                    <RefreshCw className="mr-2 w-4 h-4 animate-spin" />
                   ) : null}
                   Save Schedule
                 </Button>
@@ -261,8 +281,8 @@ export default function PopularitySettingsPage() {
               <CardTitle>Manual Trigger</CardTitle>
               <CardDescription>
                 Run a full popularity score recalculation right now without
-                waiting for the next scheduled run. This can take a few
-                seconds on large catalogues.
+                waiting for the next scheduled run. This can take a few seconds
+                on large catalogues.
               </CardDescription>
             </CardHeader>
             <CardContent>
@@ -272,9 +292,9 @@ export default function PopularitySettingsPage() {
                 disabled={isTriggering}
               >
                 {isTriggering ? (
-                  <RefreshCw className="mr-2 h-4 w-4 animate-spin" />
+                  <RefreshCw className="mr-2 w-4 h-4 animate-spin" />
                 ) : (
-                  <Play className="mr-2 h-4 w-4" />
+                  <Play className="mr-2 w-4 h-4" />
                 )}
                 {isTriggering ? "Running…" : "Run Now"}
               </Button>

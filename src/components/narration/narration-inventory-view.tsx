@@ -85,7 +85,7 @@ function statusBadge(status: NarrationInventoryStatus) {
 }
 
 function formatDuration(seconds: number | null): string {
-  if (!seconds || seconds <= 0) return "—";
+  if (!seconds || seconds <= 0) return "-";
   const minutes = Math.floor(seconds / 60);
   const remainder = Math.round(seconds % 60);
   return `${minutes}m ${remainder}s`;
@@ -106,18 +106,18 @@ function KpiCard({
 }) {
   return (
     <Card>
-      <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-        <CardTitle className="text-sm font-medium">{title}</CardTitle>
+      <CardHeader className="flex flex-row justify-between items-center space-y-0 pb-2">
+        <CardTitle className="font-medium text-sm">{title}</CardTitle>
         <Icon className="size-4 text-muted-foreground" />
       </CardHeader>
       <CardContent>
         {loading ? (
-          <Skeleton className="h-8 w-20" />
+          <Skeleton className="w-20 h-8" />
         ) : (
           <>
-            <div className="text-2xl font-semibold tabular-nums">{value}</div>
+            <div className="font-semibold tabular-nums text-2xl">{value}</div>
             {sub ? (
-              <p className="text-xs text-muted-foreground mt-1">{sub}</p>
+              <p className="mt-1 text-muted-foreground text-xs">{sub}</p>
             ) : null}
           </>
         )}
@@ -154,14 +154,12 @@ export function NarrationInventoryView() {
     { refreshInterval: 30_000 },
   );
 
-  const {
-    data: pregenStatusData,
-    mutate: mutatePregenStatus,
-  } = useProtectedSWR(
-    "admin-audio-pregen-status",
-    () => adminApi.getAudioPregenStatus(),
-    { refreshInterval: 15_000 },
-  );
+  const { data: pregenStatusData, mutate: mutatePregenStatus } =
+    useProtectedSWR(
+      "admin-audio-pregen-status",
+      () => adminApi.getAudioPregenStatus(),
+      { refreshInterval: 15_000 },
+    );
 
   const [busyAction, setBusyAction] = useState<string | null>(null);
 
@@ -216,10 +214,12 @@ export function NarrationInventoryView() {
 
       {/* Audio Pregen Scheduler & Queue Controls */}
       <Card>
-        <CardContent className="flex flex-col gap-3 pt-6 lg:flex-row lg:items-center lg:justify-between">
+        <CardContent className="flex lg:flex-row flex-col lg:justify-between lg:items-center gap-3 pt-6">
           <div className="space-y-1">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="text-sm font-semibold">Audio Pregen Scheduler</span>
+              <span className="font-semibold text-sm">
+                Audio Pregen Scheduler
+              </span>
               <Badge
                 variant={pregenSchedule?.isRunning ? "default" : "secondary"}
               >
@@ -236,7 +236,7 @@ export function NarrationInventoryView() {
                 </Badge>
               ) : null}
             </div>
-            <p className="text-xs text-muted-foreground">
+            <p className="text-muted-foreground text-xs">
               {pregenQueue
                 ? `Jobs: ${pregenQueue.jobs.queued ?? 0} queued · ${pregenQueue.jobs.processing ?? 0} processing · ${pregenQueue.jobs.failed ?? 0} failed · ${pregenQueue.jobs.completed ?? 0} completed`
                 : "Loading queue status…"}
@@ -256,7 +256,7 @@ export function NarrationInventoryView() {
                   const res = await adminApi.enqueueMissingAudio({
                     triggerNow: false,
                   });
-                  return `Scanned ${res.scan.scannedStories} stories — enqueued ${res.scan.enqueued} missing audio unit(s).`;
+                  return `Scanned ${res.scan.scannedStories} stories - enqueued ${res.scan.enqueued} missing audio unit(s).`;
                 })
               }
             >
@@ -331,19 +331,21 @@ export function NarrationInventoryView() {
               ) : (
                 <Play className="mr-1.5 size-3.5" />
               )}
-              {pregenSchedule?.isRunning ? "Pause Schedule" : "Restart Schedule"}
+              {pregenSchedule?.isRunning
+                ? "Pause Schedule"
+                : "Restart Schedule"}
             </Button>
           </div>
         </CardContent>
       </Card>
 
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="gap-4 grid sm:grid-cols-2 xl:grid-cols-4">
         <KpiCard
           title="Uploaded stories"
           value={
             summary
               ? `${summary.readyStories}/${summary.listenableStories}`
-              : "—"
+              : "-"
           }
           sub={
             summary
@@ -355,7 +357,7 @@ export function NarrationInventoryView() {
         />
         <KpiCard
           title="Left to generate"
-          value={summary?.missingStories ?? "—"}
+          value={summary?.missingStories ?? "-"}
           sub={
             statusCounts
               ? `${statusCounts.queued} queued · ${statusCounts.pending} generating`
@@ -366,7 +368,7 @@ export function NarrationInventoryView() {
         />
         <KpiCard
           title="Pregen queue"
-          value={inventory?.pregen.queued ?? "—"}
+          value={inventory?.pregen.queued ?? "-"}
           sub={
             inventory
               ? `${inventory.pregen.processing} processing · ${inventory.pregen.completed} completed`
@@ -377,7 +379,7 @@ export function NarrationInventoryView() {
         />
         <KpiCard
           title="Cloudinary records"
-          value={summary?.readyWithCloudinaryUrls ?? "—"}
+          value={summary?.readyWithCloudinaryUrls ?? "-"}
           sub={
             summary
               ? `${summary.readyEpisodeAudio} episode · ${summary.readyChapterAudio} chapter narrations`
@@ -388,9 +390,9 @@ export function NarrationInventoryView() {
         />
       </div>
 
-      <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-        <div className="relative max-w-md flex-1">
-          <Search className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+      <div className="flex lg:flex-row flex-col lg:justify-between lg:items-center gap-3">
+        <div className="relative flex-1 max-w-md">
+          <Search className="top-1/2 left-3 absolute size-4 text-muted-foreground -translate-y-1/2" />
           <Input
             placeholder="Search story title or author…"
             className="pl-9"
@@ -420,7 +422,7 @@ export function NarrationInventoryView() {
         </Select>
       </div>
 
-      <div className="rounded-xl border bg-card overflow-x-auto">
+      <div className="bg-card border rounded-xl overflow-x-auto">
         <Table>
           <TableHeader>
             <TableRow>
@@ -439,7 +441,7 @@ export function NarrationInventoryView() {
               Array.from({ length: 8 }).map((_, index) => (
                 <TableRow key={index}>
                   <TableCell colSpan={8}>
-                    <Skeleton className="h-8 w-full" />
+                    <Skeleton className="w-full h-8" />
                   </TableCell>
                 </TableRow>
               ))
@@ -447,7 +449,7 @@ export function NarrationInventoryView() {
               <TableRow>
                 <TableCell
                   colSpan={8}
-                  className="py-10 text-center text-muted-foreground"
+                  className="py-10 text-muted-foreground text-center"
                 >
                   No stories match this filter.
                 </TableCell>
@@ -466,33 +468,33 @@ export function NarrationInventoryView() {
                     >
                       {item.title}
                     </Link>
-                    <div className="mt-1 flex items-center gap-2 text-xs text-muted-foreground">
+                    <div className="flex items-center gap-2 mt-1 text-muted-foreground text-xs">
                       <Badge
                         variant="outline"
-                        className="capitalize text-[10px]"
+                        className="text-[10px] capitalize"
                       >
                         {item.storyStatus}
                       </Badge>
                     </div>
                   </TableCell>
-                  <TableCell>{item.authorPenName || "—"}</TableCell>
+                  <TableCell>{item.authorPenName || "-"}</TableCell>
                   <TableCell>
                     <div className="flex flex-col gap-1">
                       {statusBadge(item.narrationStatus)}
                       {item.pregenStatus && item.narrationStatus !== "ready" ? (
-                        <span className="text-xs text-muted-foreground">
+                        <span className="text-muted-foreground text-xs">
                           Pregen: {item.pregenStatus}
                         </span>
                       ) : null}
                     </div>
                   </TableCell>
                   <TableCell className="tabular-nums">
-                    {item.segmentCount > 0 ? item.segmentCount : "—"}
+                    {item.segmentCount > 0 ? item.segmentCount : "-"}
                   </TableCell>
                   <TableCell className="tabular-nums">
                     {formatDuration(item.totalDurationSeconds)}
                   </TableCell>
-                  <TableCell className="text-sm text-muted-foreground whitespace-nowrap">
+                  <TableCell className="text-muted-foreground text-sm whitespace-nowrap">
                     {item.audioUpdatedAt
                       ? formatDistanceToNow(parseISO(item.audioUpdatedAt), {
                           addSuffix: true,
@@ -501,7 +503,7 @@ export function NarrationInventoryView() {
                         ? formatDistanceToNow(parseISO(item.pregenUpdatedAt), {
                             addSuffix: true,
                           })
-                        : "—"}
+                        : "-"}
                   </TableCell>
                   <TableCell className="text-right">
                     <Button
@@ -531,7 +533,7 @@ export function NarrationInventoryView() {
       />
 
       {!isLoading && inventory ? (
-        <p className="text-xs text-muted-foreground flex items-center gap-2">
+        <p className="flex items-center gap-2 text-muted-foreground text-xs">
           <Mic className="size-3.5" />
           Auto-refreshes every 30s. Last synced{" "}
           {formatDistanceToNow(parseISO(inventory.generatedAt), {
@@ -542,7 +544,7 @@ export function NarrationInventoryView() {
             <>
               {" "}
               <XCircle className="inline size-3.5 text-destructive" />
-              {summary.failedStories} failed — check Render logs.
+              {summary.failedStories} failed - check Render logs.
             </>
           ) : null}
         </p>

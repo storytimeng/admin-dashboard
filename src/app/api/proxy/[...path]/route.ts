@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 
-// BACKEND_URL is server-only (not NEXT_PUBLIC) — no reason to expose it to the client bundle.
+// BACKEND_URL is server-only (not NEXT_PUBLIC) - no reason to expose it to the client bundle.
 // Fallback to the Coolify deployment so the proxy never silently hits a dead instance.
 const BACKEND_URL =
   process.env.BACKEND_URL ||
@@ -120,7 +120,8 @@ async function proxyRequest(
 
   try {
     const isLongRunning =
-      apiPath.startsWith("admin/analytics") || apiPath.startsWith("admin/audio");
+      apiPath.startsWith("admin/analytics") ||
+      apiPath.startsWith("admin/audio");
     const timeoutMs = isLongRunning ? 120000 : 30000;
 
     const response = await fetch(fullUrl, {

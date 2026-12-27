@@ -42,14 +42,14 @@ import { useRef, useState } from "react";
 function HtmlBlock({ html, label }: { html?: string | null; label: string }) {
   if (!html?.trim()) {
     return (
-      <p className="text-sm text-muted-foreground italic">
+      <p className="text-muted-foreground text-sm italic">
         No {label} provided.
       </p>
     );
   }
   return (
     <div
-      className="admin-rich-text rounded-lg border bg-card p-4"
+      className="bg-card p-4 border rounded-lg admin-rich-text"
       dangerouslySetInnerHTML={{ __html: html }}
     />
   );
@@ -58,7 +58,7 @@ function HtmlBlock({ html, label }: { html?: string | null; label: string }) {
 function MetaItem({ label, value }: { label: string; value: React.ReactNode }) {
   return (
     <div className="space-y-1">
-      <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
+      <p className="font-medium text-muted-foreground text-xs uppercase tracking-wide">
         {label}
       </p>
       <div className="text-sm">{value}</div>
@@ -75,9 +75,9 @@ function CommentRow({
 }) {
   return (
     <div className={depth > 0 ? "ml-6 border-l pl-4 mt-3" : "mt-3 first:mt-0"}>
-      <div className="rounded-lg border bg-muted/30 p-3">
+      <div className="bg-muted/30 p-3 border rounded-lg">
         <p className="text-sm">{comment.content}</p>
-        <p className="mt-2 text-xs text-muted-foreground">
+        <p className="mt-2 text-muted-foreground text-xs">
           {comment.user?.penName || comment.user?.email || "Unknown user"}
           {comment.createdAt
             ? ` · ${format(new Date(comment.createdAt), "MMM d, yyyy HH:mm")}`
@@ -124,7 +124,9 @@ export function StoryDetailView({ storyId }: StoryDetailViewProps) {
       toast.success("Story cover image updated");
       await mutate();
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Failed to update cover");
+      toast.error(
+        err instanceof Error ? err.message : "Failed to update cover",
+      );
     } finally {
       setCoverUpdating(false);
       event.target.value = "";
@@ -138,7 +140,9 @@ export function StoryDetailView({ storyId }: StoryDetailViewProps) {
       toast.success("Story cover image deleted");
       await mutate();
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Failed to delete cover");
+      toast.error(
+        err instanceof Error ? err.message : "Failed to delete cover",
+      );
     } finally {
       setCoverUpdating(false);
     }
@@ -149,7 +153,9 @@ export function StoryDetailView({ storyId }: StoryDetailViewProps) {
     isLoading,
     error,
     mutate,
-  } = useProtectedSWR(["story-detail", storyId], () => adminApi.getStory(storyId));
+  } = useProtectedSWR(["story-detail", storyId], () =>
+    adminApi.getStory(storyId),
+  );
 
   const { data: chapters } = useProtectedSWR(["story-chapters", storyId], () =>
     adminApi.getStoryChapters(storyId),
@@ -193,9 +199,9 @@ export function StoryDetailView({ storyId }: StoryDetailViewProps) {
   if (isLoading) {
     return (
       <div className="space-y-6">
-        <Skeleton className="h-8 w-64" />
-        <Skeleton className="h-48 w-full" />
-        <Skeleton className="h-96 w-full" />
+        <Skeleton className="w-64 h-8" />
+        <Skeleton className="w-full h-48" />
+        <Skeleton className="w-full h-96" />
       </div>
     );
   }
@@ -220,7 +226,7 @@ export function StoryDetailView({ storyId }: StoryDetailViewProps) {
         .join(" ") ||
       story.author?.email ||
       story.authorId ||
-      "—";
+      "-";
 
   return (
     <div className="space-y-6">
@@ -285,7 +291,7 @@ export function StoryDetailView({ storyId }: StoryDetailViewProps) {
         {episodes?.length ? <Badge variant="outline">Episodes</Badge> : null}
       </div>
 
-      <div className="grid gap-4 lg:grid-cols-[240px_1fr]">
+      <div className="gap-4 grid lg:grid-cols-[240px_1fr]">
         <div className="space-y-2">
           <input
             ref={coverInputRef}
@@ -295,12 +301,12 @@ export function StoryDetailView({ storyId }: StoryDetailViewProps) {
             onChange={handleQuickCoverUpload}
           />
           {story.imageUrl ? (
-            <div className="overflow-hidden rounded-xl border bg-muted">
+            <div className="bg-muted border rounded-xl overflow-hidden">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={story.imageUrl}
                 alt={story.title}
-                className="aspect-[3/4] w-full object-cover"
+                className="w-full object-cover aspect-[3/4]"
                 onError={(e) => {
                   e.currentTarget.src = "";
                   e.currentTarget.alt = "Cover unavailable";
@@ -308,8 +314,8 @@ export function StoryDetailView({ storyId }: StoryDetailViewProps) {
               />
             </div>
           ) : (
-            <div className="flex aspect-[3/4] items-center justify-center rounded-xl border bg-muted text-muted-foreground">
-              <BookOpen className="size-10 opacity-40" />
+            <div className="flex justify-center items-center bg-muted border rounded-xl aspect-[3/4] text-muted-foreground">
+              <BookOpen className="opacity-40 size-10" />
             </div>
           )}
           <div className="flex gap-2">
@@ -354,7 +360,7 @@ export function StoryDetailView({ storyId }: StoryDetailViewProps) {
           <CardHeader>
             <CardTitle className="text-base">Story metadata</CardTitle>
           </CardHeader>
-          <CardContent className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <CardContent className="gap-4 grid sm:grid-cols-2 lg:grid-cols-3">
             <MetaItem label="Author" value={authorLabel} />
             {story.anonymous && story.authorId ? (
               <MetaItem
@@ -367,7 +373,7 @@ export function StoryDetailView({ storyId }: StoryDetailViewProps) {
             <MetaItem
               label="Language"
               value={
-                <span className="capitalize">{story.language || "—"}</span>
+                <span className="capitalize">{story.language || "-"}</span>
               }
             />
             <MetaItem
@@ -375,7 +381,7 @@ export function StoryDetailView({ storyId }: StoryDetailViewProps) {
               value={
                 story.createdAt
                   ? format(new Date(story.createdAt), "MMM d, yyyy HH:mm")
-                  : "—"
+                  : "-"
               }
             />
             <MetaItem
@@ -383,7 +389,7 @@ export function StoryDetailView({ storyId }: StoryDetailViewProps) {
               value={
                 story.updatedAt
                   ? format(new Date(story.updatedAt), "MMM d, yyyy HH:mm")
-                  : "—"
+                  : "-"
               }
             />
             <MetaItem
@@ -398,7 +404,7 @@ export function StoryDetailView({ storyId }: StoryDetailViewProps) {
                     ))}
                   </div>
                 ) : (
-                  "—"
+                  "-"
                 )
               }
             />
@@ -412,13 +418,13 @@ export function StoryDetailView({ storyId }: StoryDetailViewProps) {
         </Card>
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-3">
+      <div className="gap-4 grid sm:grid-cols-3">
         <Card>
           <CardContent className="flex items-center gap-3 pt-6">
             <Heart className="size-5 text-muted-foreground" />
             <div>
-              <p className="text-2xl font-bold">{story.likeCount ?? 0}</p>
-              <p className="text-xs text-muted-foreground">Likes</p>
+              <p className="font-bold text-2xl">{story.likeCount ?? 0}</p>
+              <p className="text-muted-foreground text-xs">Likes</p>
             </div>
           </CardContent>
         </Card>
@@ -426,8 +432,8 @@ export function StoryDetailView({ storyId }: StoryDetailViewProps) {
           <CardContent className="flex items-center gap-3 pt-6">
             <MessageSquare className="size-5 text-muted-foreground" />
             <div>
-              <p className="text-2xl font-bold">{story.commentCount ?? 0}</p>
-              <p className="text-xs text-muted-foreground">Comments</p>
+              <p className="font-bold text-2xl">{story.commentCount ?? 0}</p>
+              <p className="text-muted-foreground text-xs">Comments</p>
             </div>
           </CardContent>
         </Card>
@@ -435,8 +441,8 @@ export function StoryDetailView({ storyId }: StoryDetailViewProps) {
           <CardContent className="flex items-center gap-3 pt-6">
             <Eye className="size-5 text-muted-foreground" />
             <div>
-              <p className="text-2xl font-bold">{story.viewCount ?? 0}</p>
-              <p className="text-xs text-muted-foreground">Reads</p>
+              <p className="font-bold text-2xl">{story.viewCount ?? 0}</p>
+              <p className="text-muted-foreground text-xs">Reads</p>
             </div>
           </CardContent>
         </Card>
@@ -474,10 +480,10 @@ export function StoryDetailView({ storyId }: StoryDetailViewProps) {
         </TabsContent>
 
         {story.chapter && chapters?.length ? (
-          <TabsContent value="chapters" className="mt-4 space-y-4">
+          <TabsContent value="chapters" className="space-y-4 mt-4">
             {chapters.map((ch) => (
               <Card key={ch.id}>
-                <CardHeader className="flex flex-row items-center justify-between gap-2 pb-2">
+                <CardHeader className="flex flex-row justify-between items-center gap-2 pb-2">
                   <CardTitle className="text-base">
                     Ch. {ch.chapterNumber}: {ch.title}
                   </CardTitle>
@@ -514,10 +520,10 @@ export function StoryDetailView({ storyId }: StoryDetailViewProps) {
         ) : null}
 
         {episodes?.length ? (
-          <TabsContent value="episodes" className="mt-4 space-y-4">
+          <TabsContent value="episodes" className="space-y-4 mt-4">
             {episodes.map((ep) => (
               <Card key={ep.id}>
-                <CardHeader className="flex flex-row items-center justify-between gap-2 pb-2">
+                <CardHeader className="flex flex-row justify-between items-center gap-2 pb-2">
                   <CardTitle className="text-base">
                     Ep. {ep.episodeNumber}: {ep.title}
                   </CardTitle>
@@ -555,13 +561,13 @@ export function StoryDetailView({ storyId }: StoryDetailViewProps) {
 
         <TabsContent value="comments" className="mt-4">
           {comments?.length ? (
-            <div className="rounded-xl border p-4">
+            <div className="p-4 border rounded-xl">
               {comments.map((c) => (
                 <CommentRow key={c.id} comment={c} />
               ))}
             </div>
           ) : (
-            <p className="text-sm text-muted-foreground italic">No comments.</p>
+            <p className="text-muted-foreground text-sm italic">No comments.</p>
           )}
         </TabsContent>
 

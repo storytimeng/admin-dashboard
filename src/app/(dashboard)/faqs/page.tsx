@@ -151,14 +151,14 @@ export default function FaqsPage() {
       />
 
       {error ? (
-        <div className="rounded-lg border border-destructive/30 bg-destructive/5 px-4 py-3 text-sm text-destructive">
+        <div className="bg-destructive/5 px-4 py-3 border border-destructive/30 rounded-lg text-destructive text-sm">
           Could not load FAQs. Check your connection, permissions, and that the
           backend is running.
         </div>
       ) : null}
 
       <div className="space-y-4">
-        <div className="rounded-xl border overflow-x-auto">
+        <div className="border rounded-xl overflow-x-auto">
           <Table>
             <TableHeader>
               <TableRow>
@@ -176,14 +176,14 @@ export default function FaqsPage() {
               {isLoading ? (
                 <TableRow>
                   <TableCell colSpan={6}>
-                    <Skeleton className="h-8 w-full" />
+                    <Skeleton className="w-full h-8" />
                   </TableCell>
                 </TableRow>
               ) : paginatedItems.length === 0 ? (
                 <TableRow>
                   <TableCell
                     colSpan={6}
-                    className="py-8 text-center text-muted-foreground"
+                    className="py-8 text-muted-foreground text-center"
                   >
                     No FAQs yet. Add your first question to get started.
                   </TableCell>
@@ -192,14 +192,14 @@ export default function FaqsPage() {
                 paginatedItems.map((item, index) => (
                   <TableRow key={item.id}>
                     <SerialNumberCell index={index} offset={serialOffset} />
-                    <TableCell className="text-muted-foreground tabular-nums">
+                    <TableCell className="tabular-nums text-muted-foreground">
                       {item.order ?? 0}
                     </TableCell>
-                    <TableCell className="font-medium max-w-xs truncate">
+                    <TableCell className="max-w-xs font-medium truncate">
                       {item.question}
                     </TableCell>
-                    <TableCell className="hidden lg:table-cell max-w-md truncate text-muted-foreground text-sm">
-                      {getAnswerPreview(item.answer) || "—"}
+                    <TableCell className="hidden lg:table-cell max-w-md text-muted-foreground text-sm truncate">
+                      {getAnswerPreview(item.answer) || "-"}
                     </TableCell>
                     <TableCell>
                       <Badge
@@ -260,7 +260,7 @@ export default function FaqsPage() {
                   setForm((f) => ({ ...f, question: e.target.value }))
                 }
               />
-              <p className="text-xs text-muted-foreground">
+              <p className="text-muted-foreground text-xs">
                 Minimum 10 characters
               </p>
             </div>
@@ -278,7 +278,7 @@ export default function FaqsPage() {
                   }))
                 }
               />
-              <p className="text-xs text-muted-foreground">
+              <p className="text-muted-foreground text-xs">
                 Lower numbers appear first in the app
               </p>
             </div>
@@ -289,14 +289,14 @@ export default function FaqsPage() {
                 onChange={(answer) => setForm((f) => ({ ...f, answer }))}
                 minHeight="min-h-[220px]"
               />
-              <p className="text-xs text-muted-foreground">
+              <p className="text-muted-foreground text-xs">
                 Minimum 20 characters of text
               </p>
             </div>
-            <div className="flex items-center justify-between rounded-lg border p-3">
+            <div className="flex justify-between items-center p-3 border rounded-lg">
               <div>
-                <p className="text-sm font-medium">Active</p>
-                <p className="text-xs text-muted-foreground">
+                <p className="font-medium text-sm">Active</p>
+                <p className="text-muted-foreground text-xs">
                   Only active FAQs are shown to users in the app
                 </p>
               </div>

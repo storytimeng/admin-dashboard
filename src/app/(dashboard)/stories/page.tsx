@@ -72,7 +72,14 @@ function StoriesPageContent() {
     : ((genresData as { genres?: string[] } | undefined)?.genres ?? []);
 
   const { data, error, isLoading, mutate } = useProtectedSWR(
-    ["admin-stories", page, pageSize, debouncedSearch, genreFilter, statusFilter],
+    [
+      "admin-stories",
+      page,
+      pageSize,
+      debouncedSearch,
+      genreFilter,
+      statusFilter,
+    ],
     () =>
       adminApi.getStories({
         page,
@@ -250,7 +257,7 @@ function StoriesPageContent() {
                     <TableCell>
                       {story.anonymous
                         ? "Anonymous"
-                        : story.author?.penName || "—"}
+                        : story.author?.penName || "-"}
                     </TableCell>
                     <TableCell>
                       <div className="flex flex-col gap-1">
@@ -273,7 +280,7 @@ function StoriesPageContent() {
                         ? formatDistanceToNow(new Date(story.updatedAt), {
                             addSuffix: true,
                           })
-                        : "—"}
+                        : "-"}
                     </TableCell>
                     <TableCell>
                       <DropdownMenu>

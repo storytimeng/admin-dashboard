@@ -24,10 +24,10 @@ export interface UpdateAppConfigInput {
 }
 
 export const appConfigApi = {
-  /** Public — safe to call from the mobile app on launch. */
+  /** Public - safe to call from the mobile app on launch. */
   getConfig: () => apiRequest<AppConfigDto>("app-config"),
 
-  /** Admin only — flips the billing mode and/or the force override. */
+  /** Admin only - flips the billing mode and/or the force override. */
   updateConfig: (input: UpdateAppConfigInput) =>
     apiRequest<AppConfigDto>("app-config", {
       method: "PUT",

@@ -70,11 +70,11 @@ function statusVariant(
 
 function displayText(value?: string | null): string {
   const trimmed = value?.trim();
-  return trimmed || "—";
+  return trimmed || "-";
 }
 
 function formatWeeklyCommitment(hours: number): string {
-  if (hours <= 0) return "—";
+  if (hours <= 0) return "-";
   return `${hours} hour${hours === 1 ? "" : "s"}`;
 }
 
@@ -120,11 +120,11 @@ function MonthlyReportReviewDetails({
 }) {
   const ambassadorName = report.user
     ? `${report.user.firstName} ${report.user.lastName}`.trim()
-    : "—";
+    : "-";
 
   return (
     <div className="space-y-4 text-sm">
-      <div className="grid grid-cols-2 gap-3">
+      <div className="gap-3 grid grid-cols-2">
         <div>
           <p className="text-muted-foreground">Ambassador</p>
           <p className="font-medium">{ambassadorName}</p>
@@ -136,7 +136,7 @@ function MonthlyReportReviewDetails({
         <div>
           <p className="text-muted-foreground">Type</p>
           <p className="font-medium capitalize">
-            {report.ambassador?.type ?? "—"}
+            {report.ambassador?.type ?? "-"}
           </p>
         </div>
         <div>
@@ -162,24 +162,24 @@ function MonthlyReportReviewDetails({
           <p>
             {report.submittedAt
               ? new Date(report.submittedAt).toLocaleString()
-              : "—"}
+              : "-"}
           </p>
         </div>
       </div>
 
       <div>
-        <p className="text-muted-foreground mb-1">
+        <p className="mb-1 text-muted-foreground">
           Activities and events hosted
         </p>
-        <p className="whitespace-pre-wrap rounded-md border p-3 bg-muted/30">
+        <p className="bg-muted/30 p-3 border rounded-md whitespace-pre-wrap">
           {displayText(report.activitiesDescription)}
         </p>
       </div>
 
       {report.programFeedback?.trim() && (
         <div>
-          <p className="text-muted-foreground mb-1">Program feedback</p>
-          <p className="whitespace-pre-wrap rounded-md border p-3 bg-muted/30">
+          <p className="mb-1 text-muted-foreground">Program feedback</p>
+          <p className="bg-muted/30 p-3 border rounded-md whitespace-pre-wrap">
             {report.programFeedback}
           </p>
         </div>
@@ -201,7 +201,7 @@ function ApplicationReviewDetails({
 
   return (
     <div className="space-y-4 text-sm">
-      <div className="grid grid-cols-2 gap-3">
+      <div className="gap-3 grid grid-cols-2">
         <div>
           <p className="text-muted-foreground">Name</p>
           <p className="font-medium">{application.fullName}</p>
@@ -244,7 +244,7 @@ function ApplicationReviewDetails({
         application.twitter ||
         application.tiktok ||
         application.linkedin) && (
-        <div className="grid grid-cols-2 gap-3">
+        <div className="gap-3 grid grid-cols-2">
           {application.instagram && (
             <div>
               <p className="text-muted-foreground">Instagram</p>
@@ -273,7 +273,7 @@ function ApplicationReviewDetails({
       )}
 
       {application.status === "declined" && (
-        <div className="rounded-md border border-destructive/30 bg-destructive/5 p-3 space-y-2">
+        <div className="space-y-2 bg-destructive/5 p-3 border border-destructive/30 rounded-md">
           <div>
             <p className="text-muted-foreground">Decline reason</p>
             <p className="whitespace-pre-wrap">
@@ -285,7 +285,7 @@ function ApplicationReviewDetails({
             <p>
               {application.reviewedAt
                 ? new Date(application.reviewedAt).toLocaleString()
-                : "—"}
+                : "-"}
             </p>
           </div>
           {application.canReapply === false &&
@@ -299,13 +299,13 @@ function ApplicationReviewDetails({
       )}
 
       <div>
-        <p className="text-muted-foreground mb-1">Why join</p>
+        <p className="mb-1 text-muted-foreground">Why join</p>
         <p className="whitespace-pre-wrap">{application.whyJoin}</p>
       </div>
 
       {(application.profileTypes?.length ?? 0) > 0 && (
         <div>
-          <p className="text-muted-foreground mb-1">Profile types</p>
+          <p className="mb-1 text-muted-foreground">Profile types</p>
           <div className="flex flex-wrap gap-2">
             {application.profileTypes?.map((item) => (
               <Badge key={item} variant="outline">
@@ -323,25 +323,25 @@ function ApplicationReviewDetails({
 
       {reviewFields.storytimeRole ? (
         <div>
-          <p className="text-muted-foreground mb-1">Storytime role</p>
+          <p className="mb-1 text-muted-foreground">Storytime role</p>
           <p className="whitespace-pre-wrap">{reviewFields.storytimeRole}</p>
         </div>
       ) : reviewFields.readingExperience ? (
         <div>
-          <p className="text-muted-foreground mb-1">Reading experience</p>
+          <p className="mb-1 text-muted-foreground">Reading experience</p>
           <p className="whitespace-pre-wrap">
             {reviewFields.readingExperience}
           </p>
         </div>
       ) : (
         <div>
-          <p className="text-muted-foreground mb-1">Storytime role</p>
-          <p>—</p>
+          <p className="mb-1 text-muted-foreground">Storytime role</p>
+          <p>-</p>
         </div>
       )}
 
       <div>
-        <p className="text-muted-foreground mb-1">
+        <p className="mb-1 text-muted-foreground">
           Part of organized community
         </p>
         <p>
@@ -354,7 +354,7 @@ function ApplicationReviewDetails({
 
       {(application.promotionMethods?.length ?? 0) > 0 && (
         <div>
-          <p className="text-muted-foreground mb-1">Promotion methods</p>
+          <p className="mb-1 text-muted-foreground">Promotion methods</p>
           <div className="flex flex-wrap gap-2">
             {application.promotionMethods?.map((item) => (
               <Badge key={item} variant="outline">
@@ -371,14 +371,14 @@ function ApplicationReviewDetails({
       )}
 
       <div>
-        <p className="text-muted-foreground mb-1">Conflict handling</p>
+        <p className="mb-1 text-muted-foreground">Conflict handling</p>
         <p className="whitespace-pre-wrap">
           {displayText(reviewFields.conflictHandling)}
         </p>
       </div>
 
       <div>
-        <p className="text-muted-foreground mb-1">Favorite genres</p>
+        <p className="mb-1 text-muted-foreground">Favorite genres</p>
         {application.favoriteGenres.length > 0 ? (
           <div className="flex flex-wrap gap-2">
             {application.favoriteGenres.map((genre) => (
@@ -388,7 +388,7 @@ function ApplicationReviewDetails({
             ))}
           </div>
         ) : (
-          <p>—</p>
+          <p>-</p>
         )}
       </div>
 
@@ -397,7 +397,7 @@ function ApplicationReviewDetails({
         {formatWeeklyCommitment(application.weeklyHoursCommitment)}
       </p>
 
-      <div className="grid grid-cols-2 gap-2 text-xs">
+      <div className="gap-2 grid grid-cols-2 text-xs">
         <p>
           <span className="text-muted-foreground">
             Responsibility agreement:
@@ -424,7 +424,7 @@ function ApplicationReviewDetails({
 
       {!application.promotionMethods?.length && (
         <div>
-          <p className="text-muted-foreground mb-1">Community plan</p>
+          <p className="mb-1 text-muted-foreground">Community plan</p>
           <p className="whitespace-pre-wrap">
             {application.communityDescription}
           </p>
@@ -490,26 +490,27 @@ export default function AmbassadorsPage() {
     () => adminApi.getAmbassadorMonthlyReports(reportStatusFilter),
   );
 
-  const { data: leaderboardData, isLoading: leaderboardLoading } = useProtectedSWR(
-    section === "leaderboard"
-      ? [
-          "ambassador-leaderboard",
-          leaderboardScope,
-          leaderboardOffset,
-          leaderboardCity,
-        ]
-      : null,
-    () =>
-      adminApi.getAmbassadorLeaderboard({
-        scope: leaderboardScope,
-        limit: leaderboardLimit,
-        offset: leaderboardOffset,
-        city:
-          leaderboardScope === "city"
-            ? leaderboardCity.trim() || undefined
-            : undefined,
-      }),
-  );
+  const { data: leaderboardData, isLoading: leaderboardLoading } =
+    useProtectedSWR(
+      section === "leaderboard"
+        ? [
+            "ambassador-leaderboard",
+            leaderboardScope,
+            leaderboardOffset,
+            leaderboardCity,
+          ]
+        : null,
+      () =>
+        adminApi.getAmbassadorLeaderboard({
+          scope: leaderboardScope,
+          limit: leaderboardLimit,
+          offset: leaderboardOffset,
+          city:
+            leaderboardScope === "city"
+              ? leaderboardCity.trim() || undefined
+              : undefined,
+        }),
+    );
 
   const items = data ?? [];
   const reportItems = reportData ?? [];
@@ -602,7 +603,7 @@ export default function AmbassadorsPage() {
                 {isLoading ? (
                   <div className="space-y-2">
                     {Array.from({ length: 5 }).map((_, i) => (
-                      <Skeleton key={i} className="h-12 w-full" />
+                      <Skeleton key={i} className="w-full h-12" />
                     ))}
                   </div>
                 ) : (
@@ -624,7 +625,7 @@ export default function AmbassadorsPage() {
                           <TableRow>
                             <TableCell
                               colSpan={7}
-                              className="text-center text-muted-foreground"
+                              className="text-muted-foreground text-center"
                             >
                               No applications found.
                             </TableCell>
@@ -639,7 +640,7 @@ export default function AmbassadorsPage() {
                               <TableCell>
                                 <div>
                                   <p className="font-medium">{item.fullName}</p>
-                                  <p className="text-xs text-muted-foreground">
+                                  <p className="text-muted-foreground text-xs">
                                     {item.email}
                                   </p>
                                 </div>
@@ -707,7 +708,7 @@ export default function AmbassadorsPage() {
             {reportsLoading ? (
               <div className="space-y-2">
                 {Array.from({ length: 5 }).map((_, i) => (
-                  <Skeleton key={i} className="h-12 w-full" />
+                  <Skeleton key={i} className="w-full h-12" />
                 ))}
               </div>
             ) : (
@@ -730,7 +731,7 @@ export default function AmbassadorsPage() {
                       <TableRow>
                         <TableCell
                           colSpan={8}
-                          className="text-center text-muted-foreground"
+                          className="text-muted-foreground text-center"
                         >
                           No monthly reports found.
                         </TableCell>
@@ -747,10 +748,10 @@ export default function AmbassadorsPage() {
                               <p className="font-medium">
                                 {item.user
                                   ? `${item.user.firstName} ${item.user.lastName}`.trim()
-                                  : "—"}
+                                  : "-"}
                               </p>
-                              <p className="text-xs text-muted-foreground">
-                                {item.user?.email ?? "—"}
+                              <p className="text-muted-foreground text-xs">
+                                {item.user?.email ?? "-"}
                               </p>
                             </div>
                           </TableCell>
@@ -765,7 +766,7 @@ export default function AmbassadorsPage() {
                           <TableCell>
                             {item.submittedAt
                               ? new Date(item.submittedAt).toLocaleDateString()
-                              : "—"}
+                              : "-"}
                           </TableCell>
                           <TableCell className="text-right">
                             <Button
@@ -813,7 +814,7 @@ export default function AmbassadorsPage() {
           </Tabs>
 
           {leaderboardScope === "city" && (
-            <div className="max-w-sm space-y-2">
+            <div className="space-y-2 max-w-sm">
               <Label htmlFor="leaderboard-city">City filter</Label>
               <Input
                 id="leaderboard-city"
@@ -824,7 +825,7 @@ export default function AmbassadorsPage() {
                 }}
                 placeholder="Enter city name (required for city rankings)"
               />
-              <p className="text-xs text-muted-foreground">
+              <p className="text-muted-foreground text-xs">
                 City leaderboard requires a city filter. Results are empty until
                 you enter a city.
               </p>
@@ -832,7 +833,7 @@ export default function AmbassadorsPage() {
           )}
 
           {leaderboardData?.nextResetDate && (
-            <p className="text-sm text-muted-foreground">
+            <p className="text-muted-foreground text-sm">
               Rankings update monthly. Next reset:{" "}
               {new Date(leaderboardData.nextResetDate).toLocaleDateString()}
             </p>
@@ -841,7 +842,7 @@ export default function AmbassadorsPage() {
           {leaderboardLoading ? (
             <div className="space-y-2">
               {Array.from({ length: 5 }).map((_, i) => (
-                <Skeleton key={i} className="h-12 w-full" />
+                <Skeleton key={i} className="w-full h-12" />
               ))}
             </div>
           ) : (
@@ -868,7 +869,7 @@ export default function AmbassadorsPage() {
                     <TableRow>
                       <TableCell
                         colSpan={12}
-                        className="text-center text-muted-foreground"
+                        className="text-muted-foreground text-center"
                       >
                         No leaderboard rankings found.
                       </TableCell>
@@ -889,9 +890,9 @@ export default function AmbassadorsPage() {
                               {item.user
                                 ? item.user.penName?.trim() ||
                                   `${item.user.firstName} ${item.user.lastName}`.trim()
-                                : "—"}
+                                : "-"}
                             </p>
-                            <p className="text-xs text-muted-foreground">
+                            <p className="text-muted-foreground text-xs">
                               {item.referralCode}
                             </p>
                           </div>
@@ -918,7 +919,7 @@ export default function AmbassadorsPage() {
                         <TableCell className="text-right">
                           {item.consistencyScore}
                         </TableCell>
-                        <TableCell className="text-right font-medium">
+                        <TableCell className="font-medium text-right">
                           {item.totalScore.toLocaleString()}
                         </TableCell>
                       </TableRow>

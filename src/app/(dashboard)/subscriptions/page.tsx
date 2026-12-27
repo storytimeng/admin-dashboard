@@ -60,7 +60,9 @@ export default function SubscriptionsPage() {
     data: overview,
     isLoading: overviewLoading,
     mutate: mutateOverview,
-  } = useProtectedSWR("subs-overview", () => adminApi.getSubscriptionOverview());
+  } = useProtectedSWR("subs-overview", () =>
+    adminApi.getSubscriptionOverview(),
+  );
   const {
     data: payments,
     isLoading: paymentsLoading,
@@ -138,10 +140,10 @@ export default function SubscriptionsPage() {
         }
       />
 
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="gap-4 grid sm:grid-cols-2 lg:grid-cols-4">
         {overviewLoading ? (
           Array.from({ length: 4 }).map((_, i) => (
-            <Skeleton key={i} className="h-20 rounded-xl" />
+            <Skeleton key={i} className="rounded-xl h-20" />
           ))
         ) : (
           <>
@@ -165,11 +167,11 @@ export default function SubscriptionsPage() {
           <TabsTrigger value="subscriptions">Subscriptions</TabsTrigger>
           <TabsTrigger value="audit">Audit trail</TabsTrigger>
         </TabsList>
-        <TabsContent value="payments" className="mt-4 space-y-4">
+        <TabsContent value="payments" className="space-y-4 mt-4">
           {paymentsError ? (
             <ErrorBanner message="Could not load payments. Check your connection and permissions." />
           ) : null}
-          <div className="rounded-xl border overflow-x-auto">
+          <div className="border rounded-xl overflow-x-auto">
             <Table>
               <TableHeader>
                 <TableRow>
@@ -186,7 +188,7 @@ export default function SubscriptionsPage() {
                 {paymentsLoading ? (
                   <TableRow>
                     <TableCell colSpan={7}>
-                      <Skeleton className="h-8 w-full" />
+                      <Skeleton className="w-full h-8" />
                     </TableCell>
                   </TableRow>
                 ) : payments?.payments?.length ? (
@@ -208,10 +210,10 @@ export default function SubscriptionsPage() {
                             {p.userEmail || p.userId}
                           </Link>
                         ) : (
-                          p.userEmail || "—"
+                          p.userEmail || "-"
                         )}
                       </TableCell>
-                      <TableCell>{p.planName || p.planCode || "—"}</TableCell>
+                      <TableCell>{p.planName || p.planCode || "-"}</TableCell>
                       <TableCell>{p.formattedAmount}</TableCell>
                       <TableCell>
                         <Badge
@@ -223,12 +225,12 @@ export default function SubscriptionsPage() {
                           {p.status}
                         </Badge>
                       </TableCell>
-                      <TableCell className="text-sm text-muted-foreground">
+                      <TableCell className="text-muted-foreground text-sm">
                         {p.paidAt
                           ? formatDistanceToNow(new Date(p.paidAt), {
                               addSuffix: true,
                             })
-                          : "—"}
+                          : "-"}
                       </TableCell>
                     </TableRow>
                   ))
@@ -236,7 +238,7 @@ export default function SubscriptionsPage() {
                   <TableRow>
                     <TableCell
                       colSpan={7}
-                      className="py-8 text-center text-muted-foreground"
+                      className="py-8 text-muted-foreground text-center"
                     >
                       No payments found
                     </TableCell>
@@ -259,11 +261,11 @@ export default function SubscriptionsPage() {
             disabled={paymentsLoading}
           />
         </TabsContent>
-        <TabsContent value="subscriptions" className="mt-4 space-y-4">
+        <TabsContent value="subscriptions" className="space-y-4 mt-4">
           {recordsError ? (
             <ErrorBanner message="Could not load subscriptions. Check your connection and permissions." />
           ) : null}
-          <div className="rounded-xl border overflow-x-auto">
+          <div className="border rounded-xl overflow-x-auto">
             <Table>
               <TableHeader>
                 <TableRow>
@@ -280,7 +282,7 @@ export default function SubscriptionsPage() {
                 {recordsLoading ? (
                   <TableRow>
                     <TableCell colSpan={7}>
-                      <Skeleton className="h-8 w-full" />
+                      <Skeleton className="w-full h-8" />
                     </TableCell>
                   </TableRow>
                 ) : records?.subscriptions?.length ? (
@@ -321,15 +323,15 @@ export default function SubscriptionsPage() {
                             Ends at expiry
                           </span>
                         ) : (
-                          "—"
+                          "-"
                         )}
                       </TableCell>
-                      <TableCell className="text-sm text-muted-foreground">
+                      <TableCell className="text-muted-foreground text-sm">
                         {s.expiresAt
                           ? formatDistanceToNow(new Date(s.expiresAt), {
                               addSuffix: true,
                             })
-                          : "—"}
+                          : "-"}
                       </TableCell>
                       <TableCell>
                         <SubscriptionActionsMenu
@@ -358,7 +360,7 @@ export default function SubscriptionsPage() {
                   <TableRow>
                     <TableCell
                       colSpan={7}
-                      className="py-8 text-center text-muted-foreground"
+                      className="py-8 text-muted-foreground text-center"
                     >
                       No subscriptions found
                     </TableCell>
@@ -381,8 +383,8 @@ export default function SubscriptionsPage() {
             disabled={recordsLoading}
           />
         </TabsContent>
-        <TabsContent value="audit" className="mt-4 space-y-4">
-          <div className="rounded-xl border overflow-x-auto">
+        <TabsContent value="audit" className="space-y-4 mt-4">
+          <div className="border rounded-xl overflow-x-auto">
             <Table>
               <TableHeader>
                 <TableRow>
@@ -397,7 +399,7 @@ export default function SubscriptionsPage() {
                 {auditLoading ? (
                   <TableRow>
                     <TableCell colSpan={5}>
-                      <Skeleton className="h-8 w-full" />
+                      <Skeleton className="w-full h-8" />
                     </TableCell>
                   </TableRow>
                 ) : auditLogs?.items?.length ? (
@@ -415,20 +417,20 @@ export default function SubscriptionsPage() {
                       <TableCell className="text-sm">
                         {log.entityType}
                         {log.entityId ? (
-                          <span className="block font-mono text-xs text-muted-foreground truncate max-w-[180px]">
+                          <span className="block max-w-[180px] font-mono text-muted-foreground text-xs truncate">
                             {log.entityId}
                           </span>
                         ) : null}
                       </TableCell>
-                      <TableCell className="capitalize text-sm">
-                        {log.actor || "—"}
+                      <TableCell className="text-sm capitalize">
+                        {log.actor || "-"}
                       </TableCell>
-                      <TableCell className="text-sm text-muted-foreground">
+                      <TableCell className="text-muted-foreground text-sm">
                         {log.createdAt
                           ? formatDistanceToNow(new Date(log.createdAt), {
                               addSuffix: true,
                             })
-                          : "—"}
+                          : "-"}
                       </TableCell>
                     </TableRow>
                   ))
@@ -436,7 +438,7 @@ export default function SubscriptionsPage() {
                   <TableRow>
                     <TableCell
                       colSpan={5}
-                      className="py-8 text-center text-muted-foreground"
+                      className="py-8 text-muted-foreground text-center"
                     >
                       No audit events yet
                     </TableCell>
@@ -517,12 +519,12 @@ function SubscriptionActionsMenu({
 }) {
   const hasActions = canCancel || canReactivate || canUpgrade;
   if (!hasActions) {
-    return <span className="text-xs text-muted-foreground">—</span>;
+    return <span className="text-muted-foreground text-xs">-</span>;
   }
 
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger className="inline-flex size-8 items-center justify-center rounded-md hover:bg-accent outline-none">
+      <DropdownMenuTrigger className="inline-flex justify-center items-center hover:bg-accent rounded-md outline-none size-8">
         <MoreHorizontal className="size-4" />
         <span className="sr-only">Open subscription actions</span>
       </DropdownMenuTrigger>
@@ -547,16 +549,16 @@ function SubscriptionActionsMenu({
 
 function Stat({ label, value }: { label: string; value: number }) {
   return (
-    <div className="rounded-xl border bg-card p-4">
-      <p className="text-sm text-muted-foreground">{label}</p>
-      <p className="text-2xl font-bold mt-1">{value}</p>
+    <div className="bg-card p-4 border rounded-xl">
+      <p className="text-muted-foreground text-sm">{label}</p>
+      <p className="mt-1 font-bold text-2xl">{value}</p>
     </div>
   );
 }
 
 function ErrorBanner({ message }: { message: string }) {
   return (
-    <div className="rounded-lg border border-destructive/30 bg-destructive/5 px-4 py-3 text-sm text-destructive">
+    <div className="bg-destructive/5 px-4 py-3 border border-destructive/30 rounded-lg text-destructive text-sm">
       {message}
     </div>
   );

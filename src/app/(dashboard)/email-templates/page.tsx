@@ -2,7 +2,15 @@
 
 import { useMemo, useState } from "react";
 import { useProtectedSWR } from "@/hooks/use-protected-swr";
-import { Eye, Loader2, Mail, Pencil, PowerOff, RefreshCw, Zap } from "lucide-react";
+import {
+  Eye,
+  Loader2,
+  Mail,
+  Pencil,
+  PowerOff,
+  RefreshCw,
+  Zap,
+} from "lucide-react";
 import { toast } from "sonner";
 import { PageHeader } from "@/components/shared/page-header";
 import { ConfirmDialog } from "@/components/shared/confirm-dialog";
@@ -148,19 +156,28 @@ export default function EmailTemplatesPage() {
       );
       await mutate();
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Failed to update templates");
+      toast.error(
+        err instanceof Error ? err.message : "Failed to update templates",
+      );
     } finally {
       setBulkToggling(false);
     }
   };
 
-  const quickToggle = async (template: EmailTemplateSummary, isActive: boolean) => {
+  const quickToggle = async (
+    template: EmailTemplateSummary,
+    isActive: boolean,
+  ) => {
     try {
       await adminApi.updateEmailTemplate(template.slug, { isActive });
-      toast.success(`"${template.name || template.slug}" ${isActive ? "enabled" : "disabled"}`);
+      toast.success(
+        `"${template.name || template.slug}" ${isActive ? "enabled" : "disabled"}`,
+      );
       await mutate();
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Failed to update template");
+      toast.error(
+        err instanceof Error ? err.message : "Failed to update template",
+      );
     }
   };
 
@@ -242,7 +259,7 @@ export default function EmailTemplatesPage() {
     <div className="space-y-6">
       <PageHeader
         title="Email Templates"
-        description="View and edit every automated email — onboarding, milestones, subscriptions, security, and more. Use {{VariableName}} placeholders in subject and body."
+        description="View and edit every automated email - onboarding, milestones, subscriptions, security, and more. Use {{VariableName}} placeholders in subject and body."
         actions={
           <Button
             variant="outline"
@@ -261,7 +278,9 @@ export default function EmailTemplatesPage() {
       />
 
       {/* Master email kill-switch */}
-      <div className={`flex items-center justify-between rounded-xl border p-4 ${!anyActive ? "border-destructive/40 bg-destructive/5" : "bg-muted/40"}`}>
+      <div
+        className={`flex items-center justify-between rounded-xl border p-4 ${!anyActive ? "border-destructive/40 bg-destructive/5" : "bg-muted/40"}`}
+      >
         <div className="flex items-center gap-3">
           {anyActive ? (
             <Zap className="size-5 text-green-600 shrink-0" />
@@ -272,7 +291,7 @@ export default function EmailTemplatesPage() {
             <p className="font-medium">
               {anyActive ? "Emails are enabled" : "All emails are disabled"}
             </p>
-            <p className="text-sm text-muted-foreground">
+            <p className="text-muted-foreground text-sm">
               {anyActive
                 ? "Automated emails are being sent to users based on each template's active status."
                 : "No automated emails will be sent to any user until you re-enable them."}
@@ -317,9 +336,9 @@ export default function EmailTemplatesPage() {
           <TabsTrigger value="logs">Delivery logs</TabsTrigger>
         </TabsList>
 
-        <TabsContent value="templates" className="mt-4 space-y-4">
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-            <p className="text-sm text-muted-foreground">
+        <TabsContent value="templates" className="space-y-4 mt-4">
+          <div className="flex sm:flex-row flex-col sm:justify-between sm:items-center gap-3">
+            <p className="text-muted-foreground text-sm">
               {filteredTemplates.length} of {templates.length} template
               {templates.length === 1 ? "" : "s"} shown
             </p>
@@ -345,7 +364,7 @@ export default function EmailTemplatesPage() {
             </Select>
           </div>
 
-          <div className="rounded-xl border overflow-x-auto">
+          <div className="border rounded-xl overflow-x-auto">
             <Table>
               <TableHeader>
                 <TableRow>
@@ -362,14 +381,14 @@ export default function EmailTemplatesPage() {
                 {isLoading ? (
                   <TableRow>
                     <TableCell colSpan={7}>
-                      <Skeleton className="h-8 w-full" />
+                      <Skeleton className="w-full h-8" />
                     </TableCell>
                   </TableRow>
                 ) : paginatedTemplates.length === 0 ? (
                   <TableRow>
                     <TableCell
                       colSpan={7}
-                      className="py-8 text-center text-muted-foreground"
+                      className="py-8 text-muted-foreground text-center"
                     >
                       {templates.length === 0
                         ? "No templates found. Click “Sync missing templates” to load platform defaults."
@@ -390,7 +409,7 @@ export default function EmailTemplatesPage() {
                             <p className="font-medium">
                               {template.name || template.slug}
                             </p>
-                            <p className="text-xs text-muted-foreground font-mono">
+                            <p className="font-mono text-muted-foreground text-xs">
                               {template.slug}
                             </p>
                           </div>
@@ -399,10 +418,10 @@ export default function EmailTemplatesPage() {
                       <TableCell className="capitalize">
                         {template.slug.startsWith("subscription_")
                           ? "subscription"
-                          : template.category || "—"}
+                          : template.category || "-"}
                       </TableCell>
-                      <TableCell className="max-w-[280px] text-sm text-muted-foreground">
-                        {template.triggerDescription || "—"}
+                      <TableCell className="max-w-[280px] text-muted-foreground text-sm">
+                        {template.triggerDescription || "-"}
                       </TableCell>
                       <TableCell>
                         <div className="flex items-center gap-2">
@@ -410,17 +429,17 @@ export default function EmailTemplatesPage() {
                             checked={template.isActive ?? false}
                             onCheckedChange={(v) => quickToggle(template, v)}
                           />
-                          <span className="text-sm text-muted-foreground">
+                          <span className="text-muted-foreground text-sm">
                             {template.isActive ? "On" : "Off"}
                           </span>
                         </div>
                       </TableCell>
-                      <TableCell className="text-sm text-muted-foreground">
+                      <TableCell className="text-muted-foreground text-sm">
                         {template.updatedAt
                           ? formatDistanceToNow(new Date(template.updatedAt), {
                               addSuffix: true,
                             })
-                          : "—"}
+                          : "-"}
                       </TableCell>
                       <TableCell>
                         <Button
@@ -450,8 +469,8 @@ export default function EmailTemplatesPage() {
           />
         </TabsContent>
 
-        <TabsContent value="logs" className="mt-4 space-y-4">
-          <div className="rounded-xl border overflow-x-auto">
+        <TabsContent value="logs" className="space-y-4 mt-4">
+          <div className="border rounded-xl overflow-x-auto">
             <Table>
               <TableHeader>
                 <TableRow>
@@ -466,7 +485,7 @@ export default function EmailTemplatesPage() {
                 {logsLoading ? (
                   <TableRow>
                     <TableCell colSpan={5}>
-                      <Skeleton className="h-8 w-full" />
+                      <Skeleton className="w-full h-8" />
                     </TableCell>
                   </TableRow>
                 ) : deliveryLogs?.data?.length ? (
@@ -476,19 +495,19 @@ export default function EmailTemplatesPage() {
                         index={index}
                         offset={logsSerialOffset}
                       />
-                      <TableCell>{log.templateSlug || "—"}</TableCell>
-                      <TableCell>{log.recipientEmail || "—"}</TableCell>
+                      <TableCell>{log.templateSlug || "-"}</TableCell>
+                      <TableCell>{log.recipientEmail || "-"}</TableCell>
                       <TableCell>
                         <Badge variant="outline" className="capitalize">
                           {log.status || "unknown"}
                         </Badge>
                       </TableCell>
-                      <TableCell className="text-sm text-muted-foreground">
+                      <TableCell className="text-muted-foreground text-sm">
                         {log.createdAt
                           ? formatDistanceToNow(new Date(log.createdAt), {
                               addSuffix: true,
                             })
-                          : "—"}
+                          : "-"}
                       </TableCell>
                     </TableRow>
                   ))
@@ -496,7 +515,7 @@ export default function EmailTemplatesPage() {
                   <TableRow>
                     <TableCell
                       colSpan={5}
-                      className="py-8 text-center text-muted-foreground"
+                      className="py-8 text-muted-foreground text-center"
                     >
                       No delivery logs yet
                     </TableCell>
@@ -525,28 +544,28 @@ export default function EmailTemplatesPage() {
         <DialogContent className="max-w-3xl max-h-[90vh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle>
-              Edit template — {editing?.name || editing?.slug}
+              Edit template - {editing?.name || editing?.slug}
             </DialogTitle>
             {editing?.triggerDescription ? (
-              <p className="text-sm text-muted-foreground">
+              <p className="text-muted-foreground text-sm">
                 {editing.triggerDescription}
               </p>
             ) : null}
           </DialogHeader>
           {loadingTemplate ? (
-            <div className="flex items-center justify-center py-12">
-              <Loader2 className="size-6 animate-spin text-muted-foreground" />
+            <div className="flex justify-center items-center py-12">
+              <Loader2 className="size-6 text-muted-foreground animate-spin" />
             </div>
           ) : (
             <div className="space-y-4 py-2">
               {variableHints.length > 0 ? (
-                <div className="rounded-lg border bg-muted/30 p-3">
-                  <p className="text-sm font-medium">Available variables</p>
-                  <p className="mt-1 text-xs text-muted-foreground">
+                <div className="bg-muted/30 p-3 border rounded-lg">
+                  <p className="font-medium text-sm">Available variables</p>
+                  <p className="mt-1 text-muted-foreground text-xs">
                     Insert these in subject or body as{" "}
                     <code className="font-mono">{`{{VariableName}}`}</code>
                   </p>
-                  <div className="mt-2 flex flex-wrap gap-1.5">
+                  <div className="flex flex-wrap gap-1.5 mt-2">
                     {variableHints.map((variable) => (
                       <Badge
                         key={variable}
@@ -588,10 +607,10 @@ export default function EmailTemplatesPage() {
                   }
                 />
               </div>
-              <div className="flex items-center justify-between rounded-lg border p-3">
+              <div className="flex justify-between items-center p-3 border rounded-lg">
                 <div>
-                  <p className="text-sm font-medium">Active</p>
-                  <p className="text-xs text-muted-foreground">
+                  <p className="font-medium text-sm">Active</p>
+                  <p className="text-muted-foreground text-xs">
                     Inactive templates will not be sent
                   </p>
                 </div>
@@ -630,10 +649,10 @@ export default function EmailTemplatesPage() {
       <Dialog open={previewOpen} onOpenChange={setPreviewOpen}>
         <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
           <DialogHeader>
-            <DialogTitle>Preview — {previewSubject}</DialogTitle>
+            <DialogTitle>Preview - {previewSubject}</DialogTitle>
           </DialogHeader>
           <div
-            className="admin-rich-text rounded-lg border bg-white p-4 text-black"
+            className="bg-white p-4 border rounded-lg text-black admin-rich-text"
             dangerouslySetInnerHTML={{ __html: previewHtml }}
           />
         </DialogContent>

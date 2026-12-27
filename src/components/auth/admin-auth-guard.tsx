@@ -13,7 +13,7 @@ export function AdminAuthGuard({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     if (status === "idle") {
       void bootstrap().catch(() => {
-        // Superseded by a newer auth operation — that operation owns state recovery.
+        // Superseded by a newer auth operation - that operation owns state recovery.
       });
     }
   }, [status, bootstrap]);
@@ -26,9 +26,9 @@ export function AdminAuthGuard({ children }: { children: React.ReactNode }) {
 
   if (status === "idle" || status === "loading") {
     return (
-      <div className="flex min-h-svh flex-col gap-4 p-8">
-        <Skeleton className="h-8 w-48" />
-        <Skeleton className="h-64 w-full" />
+      <div className="flex flex-col gap-4 p-8 min-h-svh">
+        <Skeleton className="w-48 h-8" />
+        <Skeleton className="w-full h-64" />
       </div>
     );
   }

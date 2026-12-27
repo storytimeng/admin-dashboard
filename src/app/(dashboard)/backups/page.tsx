@@ -165,18 +165,18 @@ export default function BackupsPage() {
       />
 
       {isLoading ? (
-        <div className="grid gap-4 md:grid-cols-3">
-          <Skeleton className="h-28 rounded-xl" />
-          <Skeleton className="h-28 rounded-xl" />
-          <Skeleton className="h-28 rounded-xl" />
+        <div className="gap-4 grid md:grid-cols-3">
+          <Skeleton className="rounded-xl h-28" />
+          <Skeleton className="rounded-xl h-28" />
+          <Skeleton className="rounded-xl h-28" />
         </div>
       ) : (
         <>
-          <div className="grid gap-4 md:grid-cols-3">
+          <div className="gap-4 grid md:grid-cols-3">
             <Card>
               <CardHeader className="pb-2">
                 <CardDescription>Active Destination</CardDescription>
-                <CardTitle className="text-base flex items-center gap-2">
+                <CardTitle className="flex items-center gap-2 text-base">
                   <DatabaseBackup className="size-4 text-primary" />
                   {data?.configured
                     ? cfg?.useCustomUrl
@@ -185,20 +185,21 @@ export default function BackupsPage() {
                     : "Not Configured"}
                 </CardTitle>
               </CardHeader>
-              <CardContent className="text-xs text-muted-foreground">
-                {data?.targetHost || "Configure below or set BACKUP_DATABASE_URL"}
+              <CardContent className="text-muted-foreground text-xs">
+                {data?.targetHost ||
+                  "Configure below or set BACKUP_DATABASE_URL"}
               </CardContent>
             </Card>
 
             <Card>
               <CardHeader className="pb-2">
                 <CardDescription>Schedule &amp; SSL</CardDescription>
-                <CardTitle className="text-base flex items-center gap-2">
+                <CardTitle className="flex items-center gap-2 text-base">
                   <Clock className="size-4 text-primary" />
                   {data?.schedule ?? "Daily at 03:00 AM"}
                 </CardTitle>
               </CardHeader>
-              <CardContent className="text-xs text-muted-foreground">
+              <CardContent className="text-muted-foreground text-xs">
                 SSL:{" "}
                 {cfg?.sslMode === "custom_ca"
                   ? "Custom CA cert"
@@ -236,7 +237,7 @@ export default function BackupsPage() {
                   )}
                 </CardTitle>
               </CardHeader>
-              <CardContent className="text-xs text-muted-foreground">
+              <CardContent className="text-muted-foreground text-xs">
                 {data?.lastBackup
                   ? `${formatDistanceToNow(parseISO(data.lastBackup.startedAt), { addSuffix: true })} · ${data.lastBackup.rowsBackedUp} rows`
                   : "Click Run Backup Now to create the first snapshot"}
@@ -246,7 +247,7 @@ export default function BackupsPage() {
 
           <Card>
             <CardHeader>
-              <CardTitle className="text-base flex items-center gap-2">
+              <CardTitle className="flex items-center gap-2 text-base">
                 <KeyRound className="size-4 text-primary" />
                 Backup Destination &amp; SSL Certificate
               </CardTitle>
@@ -259,12 +260,12 @@ export default function BackupsPage() {
             </CardHeader>
             <CardContent>
               <form onSubmit={handleSaveConfig} className="space-y-5">
-                <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border p-3.5">
+                <div className="flex flex-wrap justify-between items-center gap-3 p-3.5 border rounded-lg">
                   <div className="space-y-0.5">
-                    <p className="text-sm font-medium">
+                    <p className="font-medium text-sm">
                       Use Custom Backup Database URL
                     </p>
-                    <p className="text-xs text-muted-foreground">
+                    <p className="text-muted-foreground text-xs">
                       {cfg?.envConfigured
                         ? `Env fallback: ${cfg.envMaskedUrl}`
                         : "No BACKUP_DATABASE_URL env var set on server"}
@@ -278,8 +279,8 @@ export default function BackupsPage() {
                 </div>
 
                 {useCustomUrl ? (
-                  <div className="space-y-2 rounded-lg border bg-muted/20 p-4">
-                    <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="space-y-2 bg-muted/20 p-4 border rounded-lg">
+                    <div className="flex flex-wrap justify-between items-center gap-2">
                       <Label
                         htmlFor="custom-backup-url"
                         className="flex items-center gap-1.5"
@@ -289,7 +290,10 @@ export default function BackupsPage() {
                       </Label>
                       {cfg?.hasCustomUrl ? (
                         <div className="flex items-center gap-2">
-                          <Badge variant="outline" className="font-mono text-[11px]">
+                          <Badge
+                            variant="outline"
+                            className="font-mono text-[11px]"
+                          >
                             Saved: {cfg.maskedCustomUrl}
                           </Badge>
                           {canEditConfig ? (
@@ -297,7 +301,7 @@ export default function BackupsPage() {
                               type="button"
                               size="sm"
                               variant="ghost"
-                              className="h-7 text-xs text-destructive hover:text-destructive"
+                              className="h-7 text-destructive hover:text-destructive text-xs"
                               onClick={handleClearCustomUrl}
                               disabled={savingConfig}
                             >
@@ -323,7 +327,7 @@ export default function BackupsPage() {
                 ) : null}
 
                 <div className="space-y-3">
-                  <div className="grid gap-4 sm:grid-cols-2">
+                  <div className="gap-4 grid sm:grid-cols-2">
                     <div className="space-y-1.5">
                       <Label>SSL Verification Mode</Label>
                       <Select
@@ -350,7 +354,7 @@ export default function BackupsPage() {
                       </Select>
                     </div>
                     <div className="flex items-end">
-                      <p className="text-xs text-muted-foreground">
+                      <p className="text-muted-foreground text-xs">
                         {sslMode === "default_ca"
                           ? cfg?.hasDefaultCaFile
                             ? "Uses the server's default ./ca.pem file."
@@ -364,7 +368,7 @@ export default function BackupsPage() {
 
                   {sslMode === "custom_ca" ? (
                     <div className="space-y-2">
-                      <div className="flex items-center justify-between">
+                      <div className="flex justify-between items-center">
                         <Label
                           htmlFor="custom-ca-cert"
                           className="flex items-center gap-1.5"
@@ -407,7 +411,7 @@ export default function BackupsPage() {
                 </div>
 
                 {canEditConfig ? (
-                  <div className="flex justify-end border-t pt-4">
+                  <div className="flex justify-end pt-4 border-t">
                     <Button type="submit" disabled={savingConfig}>
                       {savingConfig ? (
                         <Loader2 className="mr-2 size-4 animate-spin" />
@@ -418,7 +422,7 @@ export default function BackupsPage() {
                     </Button>
                   </div>
                 ) : (
-                  <p className="text-xs text-muted-foreground italic">
+                  <p className="text-muted-foreground text-xs italic">
                     Only Super Admins and Developers can modify backup
                     destination settings.
                   </p>
@@ -436,7 +440,7 @@ export default function BackupsPage() {
             </CardHeader>
             <CardContent>
               {!data?.history?.length ? (
-                <p className="py-8 text-center text-sm text-muted-foreground">
+                <p className="py-8 text-muted-foreground text-sm text-center">
                   No backup runs recorded yet.
                 </p>
               ) : (
@@ -466,7 +470,7 @@ export default function BackupsPage() {
                             <Badge variant="destructive">Failed</Badge>
                           )}
                         </TableCell>
-                        <TableCell className="text-xs font-mono">
+                        <TableCell className="font-mono text-xs">
                           {item.triggeredBy}
                         </TableCell>
                         <TableCell className="tabular-nums">
@@ -475,16 +479,19 @@ export default function BackupsPage() {
                         <TableCell className="tabular-nums">
                           {item.rowsBackedUp.toLocaleString()}
                         </TableCell>
-                        <TableCell className="tabular-nums text-xs text-muted-foreground">
+                        <TableCell className="tabular-nums text-muted-foreground text-xs">
                           {item.durationMs != null
                             ? `${(item.durationMs / 1000).toFixed(1)}s`
-                            : "—"}
+                            : "-"}
                         </TableCell>
-                        <TableCell className="text-xs text-muted-foreground">
-                          {format(parseISO(item.startedAt), "MMM d, yyyy HH:mm")}
+                        <TableCell className="text-muted-foreground text-xs">
+                          {format(
+                            parseISO(item.startedAt),
+                            "MMM d, yyyy HH:mm",
+                          )}
                         </TableCell>
-                        <TableCell className="max-w-[260px] truncate text-xs text-destructive">
-                          {item.errorMessage || "—"}
+                        <TableCell className="max-w-[260px] text-destructive text-xs truncate">
+                          {item.errorMessage || "-"}
                         </TableCell>
                       </TableRow>
                     ))}

@@ -76,7 +76,7 @@ export default function EpisodesPage() {
       />
 
       <div className="space-y-4">
-        <div className="rounded-xl border overflow-x-auto">
+        <div className="border rounded-xl overflow-x-auto">
           <Table>
             <TableHeader>
               <TableRow>
@@ -92,14 +92,14 @@ export default function EpisodesPage() {
               {isLoading ? (
                 <TableRow>
                   <TableCell colSpan={6}>
-                    <Skeleton className="h-8 w-full" />
+                    <Skeleton className="w-full h-8" />
                   </TableCell>
                 </TableRow>
               ) : paginatedEpisodes.length === 0 ? (
                 <TableRow>
                   <TableCell
                     colSpan={6}
-                    className="text-center py-8 text-muted-foreground"
+                    className="py-8 text-muted-foreground text-center"
                   >
                     No episodes found
                   </TableCell>
@@ -108,7 +108,7 @@ export default function EpisodesPage() {
                 paginatedEpisodes.map((ep, index) => (
                   <TableRow key={ep.id}>
                     <SerialNumberCell index={index} offset={serialOffset} />
-                    <TableCell className="font-medium max-w-xs truncate">
+                    <TableCell className="max-w-xs font-medium truncate">
                       <Link
                         href={`/episodes/${ep.id}`}
                         className="hover:text-primary hover:underline"
@@ -125,18 +125,18 @@ export default function EpisodesPage() {
                           {ep.storyTitle || ep.storyId}
                         </Link>
                       ) : (
-                        "—"
+                        "-"
                       )}
                     </TableCell>
                     <TableCell className="hidden sm:table-cell tabular-nums text-muted-foreground">
-                      {ep.episodeNumber ?? "—"}
+                      {ep.episodeNumber ?? "-"}
                     </TableCell>
-                    <TableCell className="hidden md:table-cell text-sm text-muted-foreground whitespace-nowrap">
+                    <TableCell className="hidden md:table-cell text-muted-foreground text-sm whitespace-nowrap">
                       {ep.updatedAt
                         ? formatDistanceToNow(new Date(ep.updatedAt), {
                             addSuffix: true,
                           })
-                        : "—"}
+                        : "-"}
                     </TableCell>
                     <TableCell>
                       <TableRowActions

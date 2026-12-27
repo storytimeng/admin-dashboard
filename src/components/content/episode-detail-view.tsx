@@ -53,9 +53,9 @@ export function EpisodeDetailView({ episodeId }: EpisodeDetailViewProps) {
   if (isLoading) {
     return (
       <div className="space-y-6">
-        <Skeleton className="h-10 w-64" />
-        <Skeleton className="h-48 w-full" />
-        <Skeleton className="h-96 w-full" />
+        <Skeleton className="w-64 h-10" />
+        <Skeleton className="w-full h-48" />
+        <Skeleton className="w-full h-96" />
       </div>
     );
   }
@@ -88,8 +88,8 @@ export function EpisodeDetailView({ episodeId }: EpisodeDetailViewProps) {
         title={data.title}
         description={
           storyTitle
-            ? `Episode ${data.episodeNumber ?? "—"} · ${storyTitle}`
-            : `Episode ${data.episodeNumber ?? "—"}`
+            ? `Episode ${data.episodeNumber ?? "-"} · ${storyTitle}`
+            : `Episode ${data.episodeNumber ?? "-"}`
         }
         actions={
           <div className="flex gap-2">
@@ -112,7 +112,7 @@ export function EpisodeDetailView({ episodeId }: EpisodeDetailViewProps) {
         <CardHeader>
           <CardTitle className="text-base">Metadata</CardTitle>
         </CardHeader>
-        <CardContent className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <CardContent className="gap-4 grid sm:grid-cols-2 lg:grid-cols-4">
           <MetaItem
             label="Story"
             value={
@@ -124,17 +124,17 @@ export function EpisodeDetailView({ episodeId }: EpisodeDetailViewProps) {
                   {storyTitle || storyId}
                 </Link>
               ) : (
-                "—"
+                "-"
               )
             }
           />
-          <MetaItem label="Episode number" value={data.episodeNumber ?? "—"} />
+          <MetaItem label="Episode number" value={data.episodeNumber ?? "-"} />
           <MetaItem
             label="Created"
             value={
               data.createdAt
                 ? format(new Date(data.createdAt), "MMM d, yyyy HH:mm")
-                : "—"
+                : "-"
             }
           />
           <MetaItem
@@ -142,7 +142,7 @@ export function EpisodeDetailView({ episodeId }: EpisodeDetailViewProps) {
             value={
               data.updatedAt
                 ? format(new Date(data.updatedAt), "MMM d, yyyy HH:mm")
-                : "—"
+                : "-"
             }
           />
           <MetaItem

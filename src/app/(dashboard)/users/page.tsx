@@ -39,8 +39,9 @@ import { formatDistanceToNow } from "date-fns";
 
 export default function UsersPage() {
   const router = useRouter();
-  const { data, error, isLoading, mutate } = useProtectedSWR("admin-users", () =>
-    adminApi.getUsers(),
+  const { data, error, isLoading, mutate } = useProtectedSWR(
+    "admin-users",
+    () => adminApi.getUsers(),
   );
   const [search, setSearch] = useState("");
   const [confirm, setConfirm] = useState<{
@@ -105,7 +106,7 @@ export default function UsersPage() {
       />
 
       <div className="relative max-w-md">
-        <Search className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+        <Search className="top-1/2 left-3 absolute size-4 text-muted-foreground -translate-y-1/2" />
         <Input
           placeholder="Search email, pen name, or name…"
           className="pl-9"
@@ -115,25 +116,25 @@ export default function UsersPage() {
       </div>
 
       <div className="space-y-4">
-        <div className="rounded-xl border bg-card overflow-x-auto">
+        <div className="bg-card border rounded-xl overflow-x-auto">
           <Table>
             <TableHeader>
               <TableRow>
                 <SerialNumberHead />
                 <TableHead>User</TableHead>
-                <TableHead className="text-right hidden lg:table-cell">
+                <TableHead className="hidden lg:table-cell text-right">
                   Stories
                 </TableHead>
-                <TableHead className="text-right hidden xl:table-cell">
+                <TableHead className="hidden xl:table-cell text-right">
                   Episodes
                 </TableHead>
-                <TableHead className="text-right hidden xl:table-cell">
+                <TableHead className="hidden xl:table-cell text-right">
                   Chapters
                 </TableHead>
-                <TableHead className="text-right hidden md:table-cell">
+                <TableHead className="hidden md:table-cell text-right">
                   Read
                 </TableHead>
-                <TableHead className="text-right hidden lg:table-cell">
+                <TableHead className="hidden lg:table-cell text-right">
                   Engagement
                 </TableHead>
                 <TableHead className="hidden sm:table-cell">Level</TableHead>
@@ -149,7 +150,7 @@ export default function UsersPage() {
                 Array.from({ length: 5 }).map((_, i) => (
                   <TableRow key={i}>
                     <TableCell colSpan={11}>
-                      <Skeleton className="h-8 w-full" />
+                      <Skeleton className="w-full h-8" />
                     </TableCell>
                   </TableRow>
                 ))
@@ -157,7 +158,7 @@ export default function UsersPage() {
                 <TableRow>
                   <TableCell
                     colSpan={11}
-                    className="text-center text-destructive py-8"
+                    className="py-8 text-destructive text-center"
                   >
                     Failed to load users
                   </TableCell>
@@ -166,7 +167,7 @@ export default function UsersPage() {
                 <TableRow>
                   <TableCell
                     colSpan={11}
-                    className="text-center text-muted-foreground py-8"
+                    className="py-8 text-muted-foreground text-center"
                   >
                     No users found
                   </TableCell>
@@ -184,26 +185,26 @@ export default function UsersPage() {
                           [user.firstName, user.lastName]
                             .filter(Boolean)
                             .join(" ") ||
-                          "—"}
+                          "-"}
                       </Link>
-                      <p className="text-xs text-muted-foreground truncate max-w-[200px]">
+                      <p className="max-w-[200px] text-muted-foreground text-xs truncate">
                         {user.email}
                       </p>
                     </TableCell>
-                    <TableCell className="text-right tabular-nums hidden lg:table-cell">
+                    <TableCell className="hidden lg:table-cell tabular-nums text-right">
                       {user.stats?.storiesWritten ?? 0}
                     </TableCell>
-                    <TableCell className="text-right tabular-nums hidden xl:table-cell">
+                    <TableCell className="hidden xl:table-cell tabular-nums text-right">
                       {user.stats?.episodesWritten ?? 0}
                     </TableCell>
-                    <TableCell className="text-right tabular-nums hidden xl:table-cell">
+                    <TableCell className="hidden xl:table-cell tabular-nums text-right">
                       {user.stats?.chaptersWritten ?? 0}
                     </TableCell>
-                    <TableCell className="text-right tabular-nums hidden md:table-cell">
+                    <TableCell className="hidden md:table-cell tabular-nums text-right">
                       {user.stats?.storiesRead ?? 0}
                     </TableCell>
-                    <TableCell className="text-right hidden lg:table-cell">
-                      <span className="text-xs text-muted-foreground tabular-nums">
+                    <TableCell className="hidden lg:table-cell text-right">
+                      <span className="tabular-nums text-muted-foreground text-xs">
                         {user.stats?.likesReceived ?? 0} likes ·{" "}
                         {user.stats?.commentsReceived ?? 0} comments
                       </span>
@@ -227,8 +228,8 @@ export default function UsersPage() {
                           </Badge>
                         ) : null}
                         {!user.readerLevel && !user.writerLevel ? (
-                          <span className="text-xs text-muted-foreground">
-                            —
+                          <span className="text-muted-foreground text-xs">
+                            -
                           </span>
                         ) : null}
                       </div>
@@ -245,23 +246,23 @@ export default function UsersPage() {
                         ) : (
                           <Badge
                             variant="outline"
-                            className="w-fit text-green-700 border-green-200"
+                            className="border-green-200 w-fit text-green-700"
                           >
                             Active
                           </Badge>
                         )}
                       </div>
                     </TableCell>
-                    <TableCell className="text-muted-foreground text-sm hidden md:table-cell whitespace-nowrap">
+                    <TableCell className="hidden md:table-cell text-muted-foreground text-sm whitespace-nowrap">
                       {user.lastActiveAt
                         ? formatDistanceToNow(new Date(user.lastActiveAt), {
                             addSuffix: true,
                           })
-                        : "—"}
+                        : "-"}
                     </TableCell>
                     <TableCell>
                       <DropdownMenu>
-                        <DropdownMenuTrigger className="inline-flex size-8 items-center justify-center rounded-md hover:bg-accent outline-none">
+                        <DropdownMenuTrigger className="inline-flex justify-center items-center hover:bg-accent rounded-md outline-none size-8">
                           <MoreHorizontal className="size-4" />
                         </DropdownMenuTrigger>
                         <DropdownMenuContent align="end">
