@@ -1,7 +1,8 @@
 "use client";
 import { useState } from "react";
-import Image from "next/image";
-import { ArrowUpRight, Check, ImagePlus, Trash2 } from "lucide-react";
+import { AdCreative, formats, defaults, type Variant } from "./ad-creative";
+import type { Place } from "./model";
+import { Check, ImagePlus, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import { adminApi } from "@/lib/api/admin";
 import { useAdminRole } from "@/stores/useAdminAuthStore";
@@ -55,6 +56,33 @@ export function CampaignEditor({
   const [busy, setBusy] = useState(false);
   const [uploading, setUploading] = useState(false);
   const role = useAdminRole();
+  const [preview, setPreview] = useState<Place>(
+    () => form.placements[0] ?? "home",
+  );
+  const variant = form.variants?.[preview] ?? {};
+  const layout = variant.layout ?? defaults[preview];
+  function updateVariant(p: Place, patch: Variant) {
+    setForm((old) => ({
+      ...old,
+      variants: { ...old.variants, [p]: { ...old.variants?.[p], ...patch } },
+    }));
+  }
+  async function upload(e: React.ChangeEvent<HTMLInputElement>, place?: Place) {
+    const file = e.currentTarget.files?.[0];
+    e.currentTarget.value = "";
+    if (!file || uploading) return;
+    setUploading(true);
+    try {
+      const { imageUrl } = await adminApi.uploadAdminImage(file, "uploads");
+      if (!imageUrl?.startsWith("https://res.cloudinary.com/")) throw Error();
+      if (place) updateVariant(place, { imageUrl });
+      else change({ imageUrl });
+    } catch {
+      toast.error("Upload failed. Try a JPEG, PNG or WebP under 2 MB.");
+    } finally {
+      setUploading(false);
+    }
+  }
   const change = (patch: Partial<Draft>) =>
     setForm((old) => ({ ...old, ...patch }));
   const editing = !!source && !duplicate;
@@ -70,7 +98,7 @@ export function CampaignEditor({
         if (!open && !busy && !uploading) close();
       }}
     >
-      <DialogContent className="sm:max-w-4xl p-0 gap-0 overflow-hidden">
+      <DialogContent className="sm:max-w-5xl p-0 gap-0 overflow-hidden">
         <div className="border-b p-5">
           <DialogTitle>
             {editing ? "Edit campaign" : "New campaign"}
@@ -92,7 +120,7 @@ export function CampaignEditor({
             }
           }}
         >
-          <div className="grid md:grid-cols-[1.3fr_1fr] max-h-[66dvh] overflow-y-auto">
+          <div className="grid md:grid-cols-[1.1fr_1fr] max-h-[66dvh] overflow-y-auto">
             <fieldset disabled={busy} className="p-5 space-y-4 min-w-0">
               <label className="grid gap-1.5 font-medium">
                 Campaign name
@@ -150,31 +178,7 @@ export function CampaignEditor({
                       type="file"
                       accept="image/jpeg,image/png,image/webp"
                       disabled={uploading}
-                      onChange={async (e) => {
-                        const file = e.currentTarget.files?.[0];
-                        e.currentTarget.value = "";
-                        if (!file) return;
-                        setUploading(true);
-                        try {
-                          const uploaded = await adminApi.uploadAdminImage(
-                            file,
-                            "uploads",
-                          );
-                          if (
-                            !uploaded.imageUrl?.startsWith(
-                              "https://res.cloudinary.com/",
-                            )
-                          )
-                            throw Error();
-                          change({ imageUrl: uploaded.imageUrl });
-                        } catch {
-                          toast.error(
-                            "Upload failed. Try a JPEG, PNG or WebP under 2 MB.",
-                          );
-                        } finally {
-                          setUploading(false);
-                        }
-                      }}
+                      onChange={(e) => upload(e)}
                     />
                   </label>
                 )}
@@ -200,13 +204,14 @@ export function CampaignEditor({
                         type="button"
                         key={p}
                         aria-pressed={active}
-                        onClick={() =>
+                        onClick={() => {
+                          if (!active) setPreview(p);
                           change({
                             placements: active
                               ? form.placements.filter((x) => x !== p)
                               : [...form.placements, p],
-                          })
-                        }
+                          });
+                        }}
                         className={
                           "inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-medium border " +
                           (active
@@ -258,27 +263,150 @@ export function CampaignEditor({
               <div className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">
                 Live preview
               </div>
-              <div className="rounded-2xl border bg-card p-4 shadow-sm [overflow-wrap:anywhere]">
-                <p className="uppercase tracking-widest text-[10px] text-muted-foreground">
-                  Sponsored
-                </p>
-                {form.imageUrl && (
-                  <Image
-                    unoptimized
-                    width={800}
-                    height={300}
-                    src={form.imageUrl}
-                    alt="Campaign preview"
-                    className="w-full max-h-40 mt-3 rounded-lg object-contain"
-                  />
+              <div className="space-y-3">
+                <div
+                  className="flex flex-wrap gap-1.5"
+                  aria-label="Preview placement"
+                >
+                  {placements.map((p) => (
+                    <button
+                      key={p}
+                      type="button"
+                      aria-pressed={preview === p}
+                      onClick={() => setPreview(p)}
+                      className={
+                        "rounded-lg border px-2 py-1.5 text-xs " +
+                        (preview === p
+                          ? "bg-primary text-primary-foreground"
+                          : "bg-card hover:bg-muted")
+                      }
+                    >
+                      {places[p]}
+                    </button>
+                  ))}
+                </div>
+                {!form.placements.includes(preview) && (
+                  <button
+                    type="button"
+                    disabled={busy}
+                    onClick={() =>
+                      change({ placements: [...form.placements, preview] })
+                    }
+                    className="text-xs text-primary underline"
+                  >
+                    Preview only. Add {places[preview]} to campaign
+                  </button>
                 )}
-                <p className="font-semibold mt-2">
-                  {form.title || "Your headline"}{" "}
-                  <ArrowUpRight className="inline" size={15} />
-                </p>
-                <p className="text-sm mt-1 text-muted-foreground">
-                  {form.description || "Your description will appear here."}
-                </p>
+                <div
+                  className={
+                    "rounded-2xl border p-3 shadow-xs " +
+                    (preview === "reader"
+                      ? "bg-zinc-900 text-zinc-100"
+                      : "bg-card text-card-foreground")
+                  }
+                >
+                  <p className="mb-3 text-xs font-semibold opacity-70">
+                    {places[preview]}
+                  </p>
+                  <div aria-hidden className="mb-3 flex gap-2 opacity-15">
+                    {preview === "home" || preview === "library" ? (
+                      [1, 2, 3, 4].map((n) => (
+                        <div
+                          key={n}
+                          className="flex-1 h-14 rounded bg-current"
+                        />
+                      ))
+                    ) : (
+                      <>
+                        {preview === "notifications" && (
+                          <div className="size-8 bg-current rounded-full" />
+                        )}
+                        <div className="flex-1 space-y-2 py-1">
+                          <div className="h-2 bg-current rounded" />
+                          <div className="h-2 w-2/3 bg-current rounded" />
+                        </div>
+                      </>
+                    )}
+                  </div>
+                  <AdCreative
+                    placement={preview}
+                    ad={{ ...form, title: form.title || "Your headline" }}
+                  />
+                  {preview === "reader" && (
+                    <div className="text-center mt-3 rounded-lg border border-white/20 py-2 text-xs">
+                      Next chapter
+                    </div>
+                  )}
+                </div>
+                <fieldset className="space-y-2" disabled={busy || uploading}>
+                  <label className="grid gap-1 font-medium text-sm">
+                    {places[preview]} layout
+                    <select
+                      className="h-9 rounded-lg border px-2 bg-card"
+                      value={variant.layout ?? ""}
+                      onChange={(e) =>
+                        updateVariant(preview, {
+                          layout:
+                            (e.target.value as Variant["layout"]) || undefined,
+                        })
+                      }
+                    >
+                      <option value="">
+                        Default ({formats[defaults[preview]]})
+                      </option>
+                      {Object.entries(formats).map(([value, label]) => (
+                        <option key={value} value={value}>
+                          {label}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                  {layout !== "text" && (
+                    <>
+                      <p className="text-xs text-muted-foreground">
+                        {variant.imageUrl
+                          ? "Custom artwork"
+                          : form.imageUrl
+                            ? "Using campaign banner"
+                            : "No artwork yet"}{" "}
+                        &middot;{" "}
+                        {layout === "banner"
+                          ? "8:3 landscape"
+                          : layout === "cover"
+                            ? "2:3 portrait"
+                            : "1:1 square"}
+                      </p>
+                      {(role === "super_admin" || role === "admin") && (
+                        <label className="flex items-center gap-2 cursor-pointer border rounded-lg p-2 bg-card text-xs">
+                          <ImagePlus size={15} />
+                          {uploading
+                            ? "Uploading..."
+                            : "Upload for " + places[preview]}
+                          <input
+                            type="file"
+                            className="sr-only"
+                            accept="image/jpeg,image/png,image/webp"
+                            onChange={(e) => upload(e, preview)}
+                          />
+                        </label>
+                      )}
+                    </>
+                  )}
+                  {(variant.layout || variant.imageUrl) && (
+                    <button
+                      type="button"
+                      className="text-xs underline"
+                      onClick={() =>
+                        updateVariant(preview, {
+                          imageUrl: undefined,
+                          layout: undefined,
+                        })
+                      }
+                    >
+                      Reset {places[preview]} to defaults
+                    </button>
+                  )}
+                </fieldset>
               </div>
               <fieldset className="space-y-3" disabled={busy}>
                 <legend className="font-semibold">Rotation & frequency</legend>

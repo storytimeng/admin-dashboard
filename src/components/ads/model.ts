@@ -8,6 +8,7 @@ export const places = {
 export type Place = keyof typeof places;
 export const placements = Object.keys(places) as Place[];
 export type Creative = {
+  variants?: import("./ad-creative").Variants;
   name: string;
   title: string;
   description: string;
