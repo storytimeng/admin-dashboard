@@ -14,7 +14,7 @@ export type Creative = {
   description: string;
   imageUrl: string;
   url: string;
-  seconds: number;
+  seconds?: number;
   dailyCap: number;
   every: number;
 };
@@ -45,7 +45,6 @@ export function draft(c?: Campaign): Draft {
     description: "",
     imageUrl: "",
     url: "",
-    seconds: 15,
     dailyCap: 3,
     every: 1,
     enabled: false,

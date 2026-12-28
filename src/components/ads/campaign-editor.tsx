@@ -297,6 +297,35 @@ export function CampaignEditor({
                     Preview only. Add {places[preview]} to campaign
                   </button>
                 )}
+                <label className="grid gap-1 font-medium text-sm">
+                  {places[preview]} layout
+                  <select
+                    disabled={busy || uploading}
+                    className="h-9 rounded-lg border px-2 bg-card"
+                    value={variant.layout ?? ""}
+                    onChange={(e) =>
+                      updateVariant(preview, {
+                        layout:
+                          (e.target.value as Variant["layout"]) || undefined,
+                      })
+                    }
+                  >
+                    <option value="">
+                      Default ({formats[defaults[preview]]})
+                    </option>
+                    {Object.entries(formats)
+                      .filter(
+                        ([key]) =>
+                          preview === "home" ||
+                          !["card", "carousel"].includes(key),
+                      )
+                      .map(([value, label]) => (
+                        <option key={value} value={value}>
+                          {label}
+                        </option>
+                      ))}
+                  </select>
+                </label>
                 <div
                   className={
                     "rounded-2xl border p-3 shadow-xs " +
@@ -305,33 +334,54 @@ export function CampaignEditor({
                       : "bg-card text-card-foreground")
                   }
                 >
-                  <p className="mb-3 text-xs font-semibold opacity-70">
-                    {places[preview]}
-                  </p>
-                  <div aria-hidden className="mb-3 flex gap-2 opacity-15">
-                    {preview === "home" || preview === "library" ? (
-                      [1, 2, 3, 4].map((n) => (
-                        <div
-                          key={n}
-                          className="flex-1 h-14 rounded bg-current"
-                        />
-                      ))
-                    ) : (
-                      <>
-                        {preview === "notifications" && (
-                          <div className="size-8 bg-current rounded-full" />
-                        )}
-                        <div className="flex-1 space-y-2 py-1">
-                          <div className="h-2 bg-current rounded" />
-                          <div className="h-2 w-2/3 bg-current rounded" />
-                        </div>
-                      </>
+                  <div
+                    className="mb-3 flex items-center justify-between gap-2 text-xs"
+                    aria-live="polite"
+                  >
+                    <strong>{places[preview]}</strong>
+                    <span className="rounded-full bg-current/5 px-2 py-1">
+                      {formats[layout]}
+                    </span>
+                  </div>
+                  <div
+                    className={
+                      layout === "card"
+                        ? "flex gap-3 overflow-hidden justify-center"
+                        : layout === "carousel"
+                          ? "h-52 overflow-hidden rounded-xl"
+                          : ""
+                    }
+                  >
+                    {layout === "card" && (
+                      <div aria-hidden className="w-40 shrink-0">
+                        <div className="h-28 rounded-lg bg-current/10" />
+                        <div className="mt-2 h-3 bg-current/10 rounded" />
+                      </div>
+                    )}
+                    <div
+                      className={layout === "card" ? "w-40 shrink-0" : "h-full"}
+                    >
+                      <AdCreative
+                        placement={preview}
+                        ad={{ ...form, title: form.title || "Your headline" }}
+                      />
+                    </div>
+                    {layout === "card" && (
+                      <div aria-hidden className="w-40 shrink-0">
+                        <div className="h-28 rounded-lg bg-current/10" />
+                        <div className="mt-2 h-3 bg-current/10 rounded" />
+                      </div>
                     )}
                   </div>
-                  <AdCreative
-                    placement={preview}
-                    ad={{ ...form, title: form.title || "Your headline" }}
-                  />
+                  {preview === "home" && (
+                    <p className="mt-3 text-xs text-muted-foreground">
+                      {layout === "card"
+                        ? "Appears between stories in a Home row."
+                        : layout === "carousel"
+                          ? "Appears inside Only on Storytime when the carousel is visible."
+                          : "Appears as a small strip between story rows."}
+                    </p>
+                  )}
                   {preview === "reader" && (
                     <div className="text-center mt-3 rounded-lg border border-white/20 py-2 text-xs">
                       Next chapter
@@ -339,28 +389,6 @@ export function CampaignEditor({
                   )}
                 </div>
                 <fieldset className="space-y-2" disabled={busy || uploading}>
-                  <label className="grid gap-1 font-medium text-sm">
-                    {places[preview]} layout
-                    <select
-                      className="h-9 rounded-lg border px-2 bg-card"
-                      value={variant.layout ?? ""}
-                      onChange={(e) =>
-                        updateVariant(preview, {
-                          layout:
-                            (e.target.value as Variant["layout"]) || undefined,
-                        })
-                      }
-                    >
-                      <option value="">
-                        Default ({formats[defaults[preview]]})
-                      </option>
-                      {Object.entries(formats).map(([value, label]) => (
-                        <option key={value} value={value}>
-                          {label}
-                        </option>
-                      ))}
-                    </select>
-                  </label>
                   {layout !== "text" && (
                     <>
                       <p className="text-xs text-muted-foreground">
@@ -368,13 +396,15 @@ export function CampaignEditor({
                           ? "Custom artwork"
                           : form.imageUrl
                             ? "Using campaign banner"
-                            : "No artwork yet"}{" "}
+                            : "Built-in artwork"}{" "}
                         &middot;{" "}
-                        {layout === "banner"
-                          ? "8:3 landscape"
-                          : layout === "cover"
-                            ? "2:3 portrait"
-                            : "1:1 square"}
+                        {layout === "card" || layout === "carousel"
+                          ? "Landscape"
+                          : layout === "banner"
+                            ? "Wide strip"
+                            : layout === "cover"
+                              ? "2:3 portrait"
+                              : "1:1 square"}
                       </p>
                       {(role === "super_admin" || role === "admin") && (
                         <label className="flex items-center gap-2 cursor-pointer border rounded-lg p-2 bg-card text-xs">
@@ -410,31 +440,48 @@ export function CampaignEditor({
               </div>
               <fieldset className="space-y-3" disabled={busy}>
                 <legend className="font-semibold">Rotation & frequency</legend>
+                <label className="flex items-center justify-between gap-2 text-sm">
+                  Rotate when another ad fits
+                  <Switch
+                    checked={form.seconds !== undefined}
+                    onCheckedChange={(checked) =>
+                      change({ seconds: checked ? 15 : undefined })
+                    }
+                  />
+                </label>
+                <p className="text-xs text-muted-foreground">
+                  A single ad stays in place until the campaign ends or is
+                  paused.
+                </p>
                 {(
                   [
-                    ["seconds", "Seconds on screen", 5, 300],
+                    ["seconds", "Visible seconds before rotation", 5, 300],
                     ["every", "Show every N visits", 1, 100],
                     ["dailyCap", "Daily view limit", 1, 100],
                   ] as const
-                ).map(([key, label, min, max]) => (
-                  <label
-                    className="flex items-center justify-between gap-3"
-                    key={key}
-                  >
-                    {label}
-                    <Input
-                      type="number"
-                      className="w-20 text-center bg-card"
-                      required
-                      min={min}
-                      max={max}
-                      value={form[key] || ""}
-                      onChange={(e) =>
-                        change({ [key]: Number(e.target.value) })
-                      }
-                    />
-                  </label>
-                ))}
+                )
+                  .filter(
+                    ([key]) => key !== "seconds" || form.seconds !== undefined,
+                  )
+                  .map(([key, label, min, max]) => (
+                    <label
+                      className="flex items-center justify-between gap-3"
+                      key={key}
+                    >
+                      {label}
+                      <Input
+                        type="number"
+                        className="w-20 text-center bg-card"
+                        required
+                        min={min}
+                        max={max}
+                        value={form[key] || ""}
+                        onChange={(e) =>
+                          change({ [key]: Number(e.target.value) })
+                        }
+                      />
+                    </label>
+                  ))}
                 <p className="text-xs text-muted-foreground leading-relaxed">
                   Eligible on the first visit and every {form.every || 1}{" "}
                   thereafter. Up to {form.dailyCap || 0} views per browser each

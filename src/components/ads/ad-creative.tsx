@@ -1,23 +1,47 @@
+"use client";
 import Image from "next/image";
+import { useState } from "react";
+import { ArrowUpRight, BookOpen } from "lucide-react";
 
 export const defaults = {
-  home: "banner",
+  home: "card",
   notifications: "icon",
   story: "compact",
   library: "cover",
   reader: "text",
 } as const;
 export const formats = {
-  banner: "Wide banner",
+  card: "Story card",
+  carousel: "Only on Storytime slide",
+  banner: "Slim banner",
   icon: "Round icon",
-  cover: "Book cover",
-  compact: "Square image",
+  cover: "Mini book cover",
+  compact: "Square thumbnail",
   text: "Text only",
 };
 export type Variant = { layout?: keyof typeof formats; imageUrl?: string };
 export type Variants = Partial<Record<keyof typeof defaults, Variant>>;
 
-// Keep the reader and dashboard rendering identical. The parent handles clicks.
+function Art({ src, wide = false }: { src: string; wide?: boolean }) {
+  const [failed, setFailed] = useState(false);
+  return (
+    <span className="absolute inset-0 grid place-items-center bg-gradient-to-br from-stone-100 to-orange-100 text-orange-900/50">
+      {src?.startsWith("https://res.cloudinary.com/") && !failed ? (
+        <Image
+          unoptimized
+          fill
+          alt=""
+          src={src}
+          onError={() => setFailed(true)}
+          className={wide ? "object-contain" : "object-cover"}
+        />
+      ) : (
+        <BookOpen size={20} strokeWidth={1.5} />
+      )}
+    </span>
+  );
+}
+
 export function AdCreative({
   ad,
   placement,
@@ -33,41 +57,91 @@ export function AdCreative({
   const variant = ad.variants?.[placement];
   const format = variant?.layout ?? defaults[placement];
   const src = variant?.imageUrl || ad.imageUrl;
-  const imageClass = {
-    banner: "w-full aspect-[8/3] max-h-56 rounded-xl object-contain",
-    icon: "rounded-full size-11 object-cover",
-    cover: "w-16 aspect-[2/3] rounded-md object-cover",
-    compact: "size-20 rounded-xl object-cover",
+  const art = <Art key={src} src={src} wide={format === "banner"} />;
+  const arrow = <ArrowUpRight aria-hidden size={13} className="shrink-0" />;
+  const attrs = { "data-layout": format, "data-placement": placement };
+  if (format === "card")
+    return (
+      <div {...attrs} className="w-full min-w-0 text-primary-colour">
+        <div className="relative h-28 overflow-hidden rounded-lg">
+          {art}
+          <span className="absolute left-2 top-2 rounded-md bg-black/65 px-2 py-0.5 text-[10px] font-medium text-white">
+            Sponsored
+          </span>
+        </div>
+        <div className="mt-2 flex items-center gap-1 text-sm font-semibold">
+          <span className="truncate">{ad.title}</span>
+          {arrow}
+        </div>
+        <p className="mt-1 text-xs opacity-70 line-clamp-2 [overflow-wrap:anywhere]">
+          {ad.description}
+        </p>
+      </div>
+    );
+  if (format === "carousel")
+    return (
+      <div
+        {...attrs}
+        className="relative h-full w-full overflow-hidden rounded-xl text-white"
+      >
+        {art}
+        <div className="absolute inset-0 flex flex-col items-center justify-end gap-1 bg-gradient-to-t from-black/85 via-black/20 to-transparent px-10 pb-4 text-center">
+          <span className="rounded bg-black/60 px-2 py-0.5 text-[10px]">
+            Sponsored
+          </span>
+          <div className="flex max-w-full items-center gap-1 font-semibold text-lg">
+            <span className="truncate">{ad.title}</span>
+            {arrow}
+          </div>
+          {ad.description && (
+            <p className="line-clamp-2 text-xs [overflow-wrap:anywhere]">
+              {ad.description}
+            </p>
+          )}
+        </div>
+      </div>
+    );
+  const thumb = {
+    banner: "w-20 h-9 rounded",
+    icon: "size-9 rounded-full",
+    compact: "size-11 rounded-lg order-last",
+    cover: "w-8 h-12 rounded-sm",
     text: "",
   }[format];
   return (
     <div
+      {...attrs}
       className={
-        "break-words rounded-2xl border border-current/15 bg-current/5 p-4 " +
-        (format === "banner" ? "space-y-3" : "flex items-center gap-3")
+        "flex items-center gap-3 h-[68px] px-3 text-current " +
+        (placement === "reader"
+          ? "border-y border-current/15"
+          : placement === "notifications"
+            ? "border-b border-current/10"
+            : "bg-current/5 rounded-xl")
       }
     >
-      {format !== "text" && src?.startsWith("https://res.cloudinary.com/") && (
-        <Image
-          src={src}
-          unoptimized
-          alt=""
-          width={800}
-          height={300}
-          className={"block shrink-0 " + imageClass}
-        />
-      )}
-      <div className="min-w-0 flex-1">
-        <span className="block text-[10px] uppercase tracking-widest opacity-75">
-          Sponsored
+      {format !== "text" && (
+        <span className={"relative shrink-0 overflow-hidden " + thumb}>
+          {art}
         </span>
-        <strong className="block mt-1 text-base leading-snug [overflow-wrap:anywhere]">
-          {ad.title} <span aria-hidden>&#8599;</span>
-        </strong>
+      )}
+      <div
+        className={"min-w-0 flex-1 " + (format === "text" ? "text-center" : "")}
+      >
+        <div className="text-[10px] font-medium tracking-wide opacity-65">
+          Sponsored
+        </div>
+        <div
+          className={
+            "flex items-center gap-1 text-sm font-semibold " +
+            (format === "text" ? "justify-center" : "")
+          }
+        >
+          <span className="truncate">{ad.title}</span>
+          {arrow}
+        </div>
         {ad.description && (
-          <span className="block mt-1 text-sm leading-snug opacity-80 [overflow-wrap:anywhere]">
-            {ad.description}
-          </span>
+          <p className="truncate text-xs opacity-75">{ad.description}</p>
         )}
       </div>
     </div>

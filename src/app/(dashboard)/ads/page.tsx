@@ -383,8 +383,9 @@ export default function AdsPage() {
                             </span>
                           </div>
                           <p className="text-xs text-muted-foreground">
-                            {date(c.startsAt)} – {date(c.endsAt)} · {a.seconds}s
-                            per card · {a.dailyCap} views/day
+                            {date(c.startsAt)} – {date(c.endsAt)} ·{" "}
+                            {a.seconds ? a.seconds + "s rotation" : "Static"} ·{" "}
+                            {a.dailyCap} views/day
                           </p>
                           <div className="flex gap-1 flex-wrap">
                             {c.placements.map((p) => (
