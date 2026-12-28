@@ -53,6 +53,7 @@ export const navItems: NavItem[] = [
     icon: BarChart3,
     module: "analytics",
   },
+  { title:"Reader insights",href:"/insights",icon:BarChart3,module:"analytics" },
   { title: "Narration", href: "/narration", icon: Mic, module: "moderation" },
   {
     title: "Media Library",
