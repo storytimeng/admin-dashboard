@@ -104,7 +104,7 @@ export const navItems: NavItem[] = [
     module: "subscriptions",
   },
   {
-    title: "Sponsored placements",
+    title: "Advertising",
     href: "/ads",
     icon: Wallet,
     module: "subscriptions",
