@@ -134,6 +134,7 @@ const ROLE_MODULES: Record<AdminUser["role"], Set<NavModule>> = {
   super_admin: new Set([
     "analytics",
     "moderation",
+    "reports",
     "users",
     "admins",
     "subscriptions",
@@ -145,6 +146,7 @@ const ROLE_MODULES: Record<AdminUser["role"], Set<NavModule>> = {
   admin: new Set([
     "analytics",
     "moderation",
+    "reports",
     "users",
     "admins",
     "subscriptions",
@@ -153,8 +155,8 @@ const ROLE_MODULES: Record<AdminUser["role"], Set<NavModule>> = {
     "system",
     "security",
   ]),
-  content_moderator: new Set(["analytics", "moderation", "users", "security"]),
-  support: new Set(["analytics", "users", "support", "moderation", "security"]),
+  content_moderator: new Set(["reports","analytics", "moderation", "users", "security"]),
+  support: new Set(["reports","analytics", "users", "support", "moderation", "security"]),
   finance: new Set(["analytics", "subscriptions", "security"]),
   marketing: new Set(["analytics", "email", "security"]),
   developer: new Set(["analytics", "system", "security"]),

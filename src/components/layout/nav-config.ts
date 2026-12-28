@@ -28,6 +28,7 @@ import {
 
 export type NavModule =
   | "analytics"
+  | "reports"
   | "moderation"
   | "users"
   | "admins"
@@ -103,11 +104,18 @@ export const navItems: NavItem[] = [
     module: "subscriptions",
   },
   {
+    title: "Sponsored placements",
+    href: "/ads",
+    icon: Wallet,
+    module: "subscriptions",
+  },
+  {
     title: "Notifications",
     href: "/notifications",
     icon: Bell,
     module: "email",
   },
+  { title: "Reports", href: "/reports", icon: Shield, module: "reports" },
   { title: "Comments", href: "/comments", icon: MessageSquare, module: "moderation" },
   {
     title: "Email Templates",
